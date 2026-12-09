@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de vinil · Print Mais</title>
+<!-- Gerado por `python -m src.mvp`. Não editar à mão: os dados vêm embutidos abaixo. -->
+<style>
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --surface-2: #f0eee9; --ink: #1c2027; --ink-2: #545b66;
+  --ink-3: #686e78; --line: #e3e0d9; --accent: #0e6b84; --accent-soft: #e1eff2;
+  --rule: #9aa1ab; --warn: #a15c07; --warn-soft: #fbefdc; --bad: #b0322b; --bad-soft: #f8e4e2;
+  --ok: #2f7a4b; --ok-soft: #e2f1e7; --shadow: 0 1px 2px rgba(28,32,39,.06), 0 4px 16px rgba(28,32,39,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c; --surface: #1c2027; --surface-2: #232831; --ink: #eceae6; --ink-2: #b3b8c0;
+    --ink-3: #959ba5; --line: #2f3540; --accent: #5bb6cf; --accent-soft: #17323a;
+    --rule: #6e7580; --warn: #e3a54d; --warn-soft: #3a2c17; --bad: #ea7a72; --bad-soft: #3d1f1d;
+    --ok: #6cc08d; --ok-soft: #183224; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system,
+  "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 22px 0 18px; }
+h1 { margin: 2px 0 0; font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+.selo { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--ink-2); background: var(--surface); white-space: nowrap; }
+.selo.sint { border-color: var(--warn); color: var(--warn); }
+.selo.real { border-color: var(--bad); color: var(--bad); }
+.aviso { background: var(--warn-soft); color: var(--ink); border: 1px solid var(--warn);
+  padding: 10px 14px; border-radius: 6px; font-size: 14px; margin-bottom: 18px; }
+.aviso b { color: var(--warn); }
+
+.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; flex-wrap: wrap; }
+.aba { appearance: none; border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--ink-2);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.aba[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.aba small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 400; }
+
+.controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  box-shadow: var(--shadow); margin-bottom: 16px; }
+.ctl label { display: block; font-size: 12px; color: var(--ink-3); text-transform: uppercase;
+  letter-spacing: .05em; margin-bottom: 6px; }
+.ctl .dica { font-size: 12px; color: var(--ink-3); margin-top: 5px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { appearance: none; border: 0; background: var(--surface); color: var(--ink-2); font: inherit;
+  padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+input[type=number], input[type=text] { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; width: 100%; }
+input[type=number] { font-variant-numeric: tabular-nums; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.linha-ctl { display: flex; gap: 8px; align-items: center; }
+.linha-ctl input { max-width: 130px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 6px; font-size: 12px; color: var(--ink-3); text-transform: uppercase;
+  letter-spacing: .05em; font-weight: 600; }
+.card .big { font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+.card .sub { font-size: 13px; color: var(--ink-2); }
+.barra { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 10px 0 6px; }
+.barra i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.barra.cheia i { background: var(--bad); }
+.mini { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mini td { padding: 2px 0; } .mini td + td { text-align: right; }
+.mini th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 12px; }
+.mini th:first-child { text-align: left; }
+
+.barra-acoes { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin: 6px 0 10px; flex-wrap: wrap; }
+.barra-acoes h2 { font-size: 17px; margin: 0; }
+.barra-acoes p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.btn { appearance: none; font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+.btn:hover { border-color: var(--ink-3); }
+
+.tabela { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto;
+  box-shadow: var(--shadow); }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px; }
+.t th { text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-3); padding: 10px 12px;
+  border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0;
+  text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.t th.e, .t td.e { text-align: left; }
+.t td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+.t tbody tr.lin { cursor: pointer; }
+.t tbody tr.lin:hover { background: var(--surface-2); }
+.t tr.fora td { color: var(--ink-3); }
+.t tr.fora td.final { text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.t tr.corte td { padding: 0; border-bottom: 0; }
+.corte div { border-top: 2px dashed var(--bad); color: var(--bad); font-size: 12px; padding: 6px 12px;
+  background: var(--bad-soft); text-align: left; }
+.cod { font-weight: 600; } .desc { color: var(--ink-2); font-size: 13px; }
+.num-comp { color: var(--accent); font-weight: 650; }
+.num-regra { color: var(--ink-2); }
+.dif { font-size: 12px; color: var(--ink-3); display: block; }
+.final input { width: 84px; text-align: right; padding: 4px 7px; }
+.final input.mudou { border-color: var(--warn); background: var(--warn-soft); }
+.chip { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 99px; margin: 1px 0 1px 4px;
+  background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.chip.w { background: var(--warn-soft); color: var(--warn); }
+.chip.b { background: var(--bad-soft); color: var(--bad); }
+.res { font-size: 12px; } .res.f { color: var(--bad); } .res.s { color: var(--warn); } .res.ok { color: var(--ok); }
+
+tr.det td { background: var(--surface-2); text-align: left; padding: 16px 18px 18px; }
+.det-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; }
+.det-grid h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.det-grid p { margin: 0 0 9px; font-size: 14px; max-width: 62ch; }
+.det-grid .alerta { background: var(--warn-soft); border: 1px solid var(--warn); padding: 8px 10px; border-radius: 5px; }
+.legenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.legenda span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 5px;
+  vertical-align: middle; background: currentColor; }
+.legenda .lr { color: var(--rule); } .legenda .lc { color: var(--accent); } .legenda .lv { color: var(--ink); }
+svg text { font: 11px system-ui, sans-serif; fill: var(--ink-3); }
+
+.limites { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 20px; box-shadow: var(--shadow); }
+.limites h2 { margin: 0 0 8px; font-size: 17px; }
+.limites ul { margin: 0; padding-left: 20px; columns: 2 340px; column-gap: 32px; }
+.limites li { margin: 0 0 7px; font-size: 14px; break-inside: avoid; }
+footer { margin-top: 20px; font-size: 12px; color: var(--ink-3); }
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px 48px; } h1 { font-size: 21px; }
+  .det-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sugestão de pedido de vinil · Print Mais</h1>
+    </div>
+    <span id="selo" class="selo"></span>
+  </header>
+
+  <div class="aviso"><b>Leia antes de usar.</b> A sugestão é a venda de <b>1 mês</b> por código,
+    com folga contra falta. O pedido chega em 4–5 meses, e a ferramenta não vê sazonalidade, eventos
+    (como eleição) nem o estoque que você já tem. Quem fecha o pedido é você: ajuste na coluna “Pedido final”.</div>
+
+  <nav class="abas" id="abas" role="tablist"></nav>
+
+  <section class="controles" aria-label="Parâmetros">
+    <div class="ctl">
+      <label>Proteção contra falta</label>
+      <div class="seg" id="tau"></div>
+      <div class="dica" id="tau-dica"></div>
+    </div>
+    <div class="ctl">
+      <label for="cap">Capacidade por container (m²)</label>
+      <div class="linha-ctl"><input id="cap" type="number" min="0" step="100">
+        <div class="seg" id="ncont"></div></div>
+      <div class="dica">≈ 1.600 bobinas por container. Escolha 1 ou 2 containers no mês.</div>
+    </div>
+    <div class="ctl">
+      <label for="piso">Mínimo por código (bobinas)</label>
+      <input id="piso" type="number" min="0" step="1" style="max-width:130px">
+      <div class="dica">Exigência do fornecedor para o código entrar no pedido.</div>
+    </div>
+  </section>
+
+  <section class="cards" id="cards"></section>
+
+  <div class="barra-acoes">
+    <div>
+      <h2 id="titulo-lista"></h2>
+      <p>Ordem: maior venda prevista primeiro. Clique num código para ver como o número foi calculado.</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="limpar">Desfazer ajustes</button>
+      <button class="btn" id="exportar">Exportar pedido (CSV)</button>
+    </div>
+  </div>
+  <div class="tabela"><table class="t" id="tab"></table></div>
+
+  <section class="limites">
+    <h2>Limitações e condições de uso</h2>
+    <ul>
+      <li><b>Ainda não é melhor que a regra atual.</b> <span id="lim-desemp"></span></li>
+      <li><b>Olha só 1 mês à frente.</b> O pedido chega 4 a 5 meses depois. Com 7 meses de histórico, não há
+        como treinar nem testar o horizonte real.</li>
+      <li><b>Histórico curto, sem sazonalidade.</b> A sugestão não sabe a época do ano nem o timing do mercado.</li>
+      <li><b>Exceções ficam com o gestor.</b> Em eleição ou outro período atípico, os volumes e os produtos
+        mudam e a ferramenta não serve. Use o ajuste manual e registre o motivo.</li>
+      <li><b>Falta de estoque esconde a procura.</b> Num mês em que faltou produto, a venda registrada fica
+        abaixo do que os clientes queriam, e o modelo aprende esse número menor.</li>
+      <li><b>Teto do modelo.</b> Nos códigos que mais vendem, o modelo para de subir: mesmo com venda maior, não sugere acima do que
+        aprendeu; a sugestão pode ficar igual de um mês para o outro. Esses códigos aparecem marcados.</li>
+      <li><b>Baixo giro erra mais.</b> Nos códigos que vendem pouco o erro relativo é maior, e o mínimo por
+        código pode puxar o pedido bem acima da venda.</li>
+      <li><b>Não cobre todos os códigos.</b> Os códigos fora da lista seguem no pedido manual.</li>
+      <li><b>Não desconta estoque nem o que está a caminho.</b> A sugestão é de venda, não de compra líquida.</li>
+      <li><b>Não escolhe sozinha o que fica fora do container.</b> A linha vermelha mostra onde a capacidade
+        acaba; a decisão do que cortar é do gestor.</li>
+    </ul>
+  </section>
+  <footer id="rodape"></footer>
+</div>
+
+<script>
+const D = {"fonte":"amostra","gerado_em":"09/12/2026 16:14","commit":"1615c1c","taus":["0.6","0.75","0.9"],"tau_padrao":"0.75","container_m2":93400,"piso":30,"m2_bob_padrao":5.0,"corte_treino":"2026-07","ultimo_fechado":"2026-09","proximo_mes":"2026-10","meses_conferir":["2026-08","2026-09"],"desempenho":{"regra":28.7,"modelo":26.7},"params":{"conferir":{"0.6":{"learning_rate":0.1,"max_depth":2,"min_samples_leaf":5,"n_estimators":50},"0.75":{"learning_rate":0.05,"max_depth":2,"min_samples_leaf":5,"n_estimators":100},"0.9":{"learning_rate":0.1,"max_depth":2,"min_samples_leaf":10,"n_estimators":50}},"proximo":{"0.6":{"learning_rate":0.05,"max_depth":2,"min_samples_leaf":5,"n_estimators":50},"0.75":{"learning_rate":0.05,"max_depth":2,"min_samples_leaf":5,"n_estimators":50},"0.9":{"learning_rate":0.05,"max_depth":2,"min_samples_leaf":10,"n_estimators":50}}},"conferir":[{"sku":"SKU001","mes":"2026-08","desc":"Produto sintético SKU001","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",42.7],["2026-03",36.9],["2026-04",42.9],["2026-05",39.6],["2026-06",97.2],["2026-07",69.6]],"regra_m2":343.9,"x":{"lag_1":69.6,"media_3":68.8,"max_3":97.2,"media_hist":45.8},"n_meses":34,"gb_m2":{"0.6":294.6,"0.75":345.2,"0.9":537.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":152.3},{"sku":"SKU001","mes":"2026-09","desc":"Produto sintético SKU001","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",36.9],["2026-04",42.9],["2026-05",39.6],["2026-06",97.2],["2026-07",69.6],["2026-08",152.3]],"regra_m2":531.8,"x":{"lag_1":152.3,"media_3":106.4,"max_3":152.3,"media_hist":48.9},"n_meses":35,"gb_m2":{"0.6":347.7,"0.75":497.3,"0.9":705.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":16.0},{"sku":"SKU002","mes":"2026-08","desc":"Produto sintético SKU002","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",71.0],["2026-03",49.5],["2026-04",61.6],["2026-05",56.0],["2026-06",63.6],["2026-07",7.3]],"regra_m2":211.6,"x":{"lag_1":7.3,"media_3":42.3,"max_3":63.6,"media_hist":34.2},"n_meses":34,"gb_m2":{"0.6":246.1,"0.75":330.3,"0.9":438.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":15.4},{"sku":"SKU002","mes":"2026-09","desc":"Produto sintético SKU002","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",49.5],["2026-04",61.6],["2026-05",56.0],["2026-06",63.6],["2026-07",7.3],["2026-08",15.4]],"regra_m2":143.8,"x":{"lag_1":15.4,"media_3":28.8,"max_3":63.6,"media_hist":33.7},"n_meses":35,"gb_m2":{"0.6":247.3,"0.75":330.3,"0.9":424.4},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":50.1},{"sku":"SKU003","mes":"2026-08","desc":"Produto sintético SKU003","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",39.9],["2026-03",14.5],["2026-04",0.0],["2026-05",0.0],["2026-06",88.2],["2026-07",0.0]],"regra_m2":147.0,"x":{"lag_1":0.0,"media_3":29.4,"max_3":88.2,"media_hist":26.7},"n_meses":34,"gb_m2":{"0.6":175.0,"0.75":255.2,"0.9":439.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":48.0},{"sku":"SKU003","mes":"2026-09","desc":"Produto sintético SKU003","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",14.5],["2026-04",0.0],["2026-05",0.0],["2026-06",88.2],["2026-07",0.0],["2026-08",48.0]],"regra_m2":227.1,"x":{"lag_1":48.0,"media_3":45.4,"max_3":88.2,"media_hist":27.4},"n_meses":35,"gb_m2":{"0.6":184.9,"0.75":248.0,"0.9":357.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU004","mes":"2026-08","desc":"Produto sintético SKU004","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",107.2],["2026-03",67.2],["2026-04",98.5],["2026-05",128.4],["2026-06",150.5],["2026-07",94.4]],"regra_m2":622.1,"x":{"lag_1":94.4,"media_3":124.4,"max_3":150.5,"media_hist":94.8},"n_meses":22,"gb_m2":{"0.6":593.3,"0.75":646.3,"0.9":741.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":13.3},{"sku":"SKU004","mes":"2026-09","desc":"Produto sintético SKU004","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",67.2],["2026-04",98.5],["2026-05",128.4],["2026-06",150.5],["2026-07",94.4],["2026-08",13.3]],"regra_m2":430.3,"x":{"lag_1":13.3,"media_3":86.1,"max_3":150.5,"media_hist":91.2},"n_meses":23,"gb_m2":{"0.6":480.0,"0.75":550.0,"0.9":623.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":197.9},{"sku":"SKU005","mes":"2026-08","desc":"Produto sintético SKU005","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",12.6],["2026-03",46.1],["2026-04",94.2],["2026-05",28.1],["2026-06",12.5],["2026-07",47.3]],"regra_m2":146.4,"x":{"lag_1":47.3,"media_3":29.3,"max_3":47.3,"media_hist":24.7},"n_meses":34,"gb_m2":{"0.6":169.3,"0.75":188.7,"0.9":265.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":47.0},{"sku":"SKU005","mes":"2026-09","desc":"Produto sintético SKU005","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",46.1],["2026-04",94.2],["2026-05",28.1],["2026-06",12.5],["2026-07",47.3],["2026-08",47.0]],"regra_m2":178.0,"x":{"lag_1":47.0,"media_3":35.6,"max_3":47.3,"media_hist":25.3},"n_meses":35,"gb_m2":{"0.6":160.9,"0.75":188.7,"0.9":265.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":16.9},{"sku":"SKU006","mes":"2026-08","desc":"Produto sintético SKU006","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",49.3],["2026-03",32.8],["2026-04",82.6],["2026-05",17.2],["2026-06",77.0],["2026-07",42.0]],"regra_m2":227.1,"x":{"lag_1":42.0,"media_3":45.4,"max_3":77.0,"media_hist":43.9},"n_meses":34,"gb_m2":{"0.6":259.1,"0.75":339.1,"0.9":482.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":19.7},{"sku":"SKU006","mes":"2026-09","desc":"Produto sintético SKU006","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",32.8],["2026-04",82.6],["2026-05",17.2],["2026-06",77.0],["2026-07",42.0],["2026-08",19.7]],"regra_m2":231.3,"x":{"lag_1":19.7,"media_3":46.3,"max_3":77.0,"media_hist":43.2},"n_meses":35,"gb_m2":{"0.6":259.1,"0.75":339.1,"0.9":485.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":33.0},{"sku":"SKU007","mes":"2026-08","desc":"Produto sintético SKU007","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",69.8],["2026-03",120.3],["2026-04",61.9],["2026-05",162.7],["2026-06",89.1],["2026-07",130.5]],"regra_m2":637.2,"x":{"lag_1":130.5,"media_3":127.4,"max_3":162.7,"media_hist":71.3},"n_meses":34,"gb_m2":{"0.6":543.4,"0.75":613.8,"0.9":773.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":63.8},{"sku":"SKU007","mes":"2026-09","desc":"Produto sintético SKU007","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",120.3],["2026-04",61.9],["2026-05",162.7],["2026-06",89.1],["2026-07",130.5],["2026-08",63.8]],"regra_m2":472.4,"x":{"lag_1":63.8,"media_3":94.5,"max_3":130.5,"media_hist":71.1},"n_meses":35,"gb_m2":{"0.6":441.9,"0.75":517.6,"0.9":713.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":59.9},{"sku":"SKU008","mes":"2026-08","desc":"Produto sintético SKU008","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",83.1],["2026-03",27.6],["2026-04",0.0],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0]],"regra_m2":0.0,"x":{"lag_1":0.0,"media_3":0.0,"max_3":0.0,"media_hist":28.6},"n_meses":34,"gb_m2":{"0.6":178.7,"0.75":275.3,"0.9":431.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU008","mes":"2026-09","desc":"Produto sintético SKU008","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",27.6],["2026-04",0.0],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0],["2026-08",0.0]],"regra_m2":0.0,"x":{"lag_1":0.0,"media_3":0.0,"max_3":0.0,"media_hist":27.8},"n_meses":35,"gb_m2":{"0.6":178.7,"0.75":275.3,"0.9":431.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU009","mes":"2026-08","desc":"Produto sintético SKU009","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",14.1],["2026-03",9.1],["2026-04",6.7],["2026-05",16.6],["2026-06",7.1],["2026-07",7.5]],"regra_m2":52.0,"x":{"lag_1":7.5,"media_3":10.4,"max_3":16.6,"media_hist":9.1},"n_meses":34,"gb_m2":{"0.6":61.9,"0.75":76.1,"0.9":86.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":17.8},{"sku":"SKU009","mes":"2026-09","desc":"Produto sintético SKU009","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",9.1],["2026-04",6.7],["2026-05",16.6],["2026-06",7.1],["2026-07",7.5],["2026-08",17.8]],"regra_m2":54.0,"x":{"lag_1":17.8,"media_3":10.8,"max_3":17.8,"media_hist":9.3},"n_meses":35,"gb_m2":{"0.6":63.1,"0.75":82.9,"0.9":93.6},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":7.4},{"sku":"SKU010","mes":"2026-08","desc":"Produto sintético SKU010","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",15.5],["2026-03",36.0],["2026-04",22.4],["2026-05",19.0],["2026-06",86.1],["2026-07",32.5]],"regra_m2":229.3,"x":{"lag_1":32.5,"media_3":45.9,"max_3":86.1,"media_hist":40.1},"n_meses":34,"gb_m2":{"0.6":239.4,"0.75":329.1,"0.9":456.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":36.0},{"sku":"SKU010","mes":"2026-09","desc":"Produto sintético SKU010","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",36.0],["2026-04",22.4],["2026-05",19.0],["2026-06",86.1],["2026-07",32.5],["2026-08",36.0]],"regra_m2":257.6,"x":{"lag_1":36.0,"media_3":51.5,"max_3":86.1,"media_hist":40.0},"n_meses":35,"gb_m2":{"0.6":239.4,"0.75":329.1,"0.9":456.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":55.4},{"sku":"SKU011","mes":"2026-08","desc":"Produto sintético SKU011","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",22.2],["2026-03",35.3],["2026-04",41.1],["2026-05",51.5],["2026-06",29.8],["2026-07",98.0]],"regra_m2":298.8,"x":{"lag_1":98.0,"media_3":59.8,"max_3":98.0,"media_hist":35.7},"n_meses":34,"gb_m2":{"0.6":306.6,"0.75":369.3,"0.9":549.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":49.7},{"sku":"SKU011","mes":"2026-09","desc":"Produto sintético SKU011","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",35.3],["2026-04",41.1],["2026-05",51.5],["2026-06",29.8],["2026-07",98.0],["2026-08",49.7]],"regra_m2":295.8,"x":{"lag_1":49.7,"media_3":59.2,"max_3":98.0,"media_hist":36.1},"n_meses":35,"gb_m2":{"0.6":249.4,"0.75":329.1,"0.9":511.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":26.4},{"sku":"SKU012","mes":"2026-08","desc":"Produto sintético SKU012","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",6.7],["2026-03",2.7],["2026-04",6.4],["2026-05",7.6],["2026-06",9.5],["2026-07",4.7]],"regra_m2":36.3,"x":{"lag_1":4.7,"media_3":7.3,"max_3":9.5,"media_hist":7.9},"n_meses":34,"gb_m2":{"0.6":47.4,"0.75":58.6,"0.9":73.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":8.0},{"sku":"SKU012","mes":"2026-09","desc":"Produto sintético SKU012","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",2.7],["2026-04",6.4],["2026-05",7.6],["2026-06",9.5],["2026-07",4.7],["2026-08",8.0]],"regra_m2":37.0,"x":{"lag_1":8.0,"media_3":7.4,"max_3":9.5,"media_hist":7.9},"n_meses":35,"gb_m2":{"0.6":47.4,"0.75":54.2,"0.9":73.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":7.5},{"sku":"SKU013","mes":"2026-08","desc":"Produto sintético SKU013","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",6.1],["2026-03",17.6],["2026-04",8.8],["2026-05",45.1],["2026-06",26.1],["2026-07",27.9]],"regra_m2":165.0,"x":{"lag_1":27.9,"media_3":33.0,"max_3":45.1,"media_hist":17.5},"n_meses":34,"gb_m2":{"0.6":140.0,"0.75":145.1,"0.9":214.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":7.5},{"sku":"SKU013","mes":"2026-09","desc":"Produto sintético SKU013","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",17.6],["2026-04",8.8],["2026-05",45.1],["2026-06",26.1],["2026-07",27.9],["2026-08",7.5]],"regra_m2":102.3,"x":{"lag_1":7.5,"media_3":20.5,"max_3":27.9,"media_hist":17.2},"n_meses":35,"gb_m2":{"0.6":110.4,"0.75":142.8,"0.9":214.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":23.7},{"sku":"SKU014","mes":"2026-08","desc":"Produto sintético SKU014","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",58.5],["2026-03",31.6],["2026-04",37.8],["2026-05",68.1],["2026-06",54.7],["2026-07",81.7]],"regra_m2":340.6,"x":{"lag_1":81.7,"media_3":68.1,"max_3":81.7,"media_hist":49.4},"n_meses":18,"gb_m2":{"0.6":250.4,"0.75":359.5,"0.9":518.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":36.6},{"sku":"SKU014","mes":"2026-09","desc":"Produto sintético SKU014","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",31.6],["2026-04",37.8],["2026-05",68.1],["2026-06",54.7],["2026-07",81.7],["2026-08",36.6]],"regra_m2":288.2,"x":{"lag_1":36.6,"media_3":57.6,"max_3":81.7,"media_hist":48.7},"n_meses":19,"gb_m2":{"0.6":238.5,"0.75":359.5,"0.9":518.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":95.9},{"sku":"SKU015","mes":"2026-08","desc":"Produto sintético SKU015","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",12.5],["2026-03",24.6],["2026-04",13.8],["2026-05",39.2],["2026-06",24.6],["2026-07",2.3]],"regra_m2":110.2,"x":{"lag_1":2.3,"media_3":22.0,"max_3":39.2,"media_hist":17.3},"n_meses":34,"gb_m2":{"0.6":112.8,"0.75":153.2,"0.9":240.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":5.7},{"sku":"SKU015","mes":"2026-09","desc":"Produto sintético SKU015","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",24.6],["2026-04",13.8],["2026-05",39.2],["2026-06",24.6],["2026-07",2.3],["2026-08",5.7]],"regra_m2":54.3,"x":{"lag_1":5.7,"media_3":10.9,"max_3":24.6,"media_hist":17.0},"n_meses":35,"gb_m2":{"0.6":108.3,"0.75":153.2,"0.9":218.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":21.2},{"sku":"SKU016","mes":"2026-08","desc":"Produto sintético SKU016","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",58.5],["2026-03",47.3],["2026-04",99.6],["2026-05",61.0],["2026-06",62.6],["2026-07",178.2]],"regra_m2":503.1,"x":{"lag_1":178.2,"media_3":100.6,"max_3":178.2,"media_hist":51.7},"n_meses":34,"gb_m2":{"0.6":404.5,"0.75":512.8,"0.9":705.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":44.6},{"sku":"SKU016","mes":"2026-09","desc":"Produto sintético SKU016","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",47.3],["2026-04",99.6],["2026-05",61.0],["2026-06",62.6],["2026-07",178.2],["2026-08",44.6]],"regra_m2":475.7,"x":{"lag_1":44.6,"media_3":95.1,"max_3":178.2,"media_hist":51.5},"n_meses":35,"gb_m2":{"0.6":280.4,"0.75":430.4,"0.9":644.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":72.1},{"sku":"SKU017","mes":"2026-08","desc":"Produto sintético SKU017","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",11.7],["2026-03",14.6],["2026-04",22.0],["2026-05",5.2],["2026-06",6.8],["2026-07",10.4]],"regra_m2":37.3,"x":{"lag_1":10.4,"media_3":7.5,"max_3":10.4,"media_hist":12.1},"n_meses":34,"gb_m2":{"0.6":70.6,"0.75":107.0,"0.9":177.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":20.3},{"sku":"SKU017","mes":"2026-09","desc":"Produto sintético SKU017","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",14.6],["2026-04",22.0],["2026-05",5.2],["2026-06",6.8],["2026-07",10.4],["2026-08",20.3]],"regra_m2":62.5,"x":{"lag_1":20.3,"media_3":12.5,"max_3":20.3,"media_hist":12.3},"n_meses":35,"gb_m2":{"0.6":78.2,"0.75":117.3,"0.9":176.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":4.7},{"sku":"SKU018","mes":"2026-08","desc":"Produto sintético SKU018","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",26.2],["2026-03",25.3],["2026-04",0.0],["2026-05",27.5],["2026-06",0.0],["2026-07",120.0]],"regra_m2":245.9,"x":{"lag_1":120.0,"media_3":49.2,"max_3":120.0,"media_hist":24.0},"n_meses":33,"gb_m2":{"0.6":204.0,"0.75":216.3,"0.9":292.4},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU018","mes":"2026-09","desc":"Produto sintético SKU018","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",25.3],["2026-04",0.0],["2026-05",27.5],["2026-06",0.0],["2026-07",120.0],["2026-08",0.0]],"regra_m2":200.0,"x":{"lag_1":0.0,"media_3":40.0,"max_3":120.0,"media_hist":23.3},"n_meses":34,"gb_m2":{"0.6":128.5,"0.75":195.2,"0.9":381.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU019","mes":"2026-08","desc":"Produto sintético SKU019","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",13.7],["2026-03",42.8],["2026-04",24.0],["2026-05",7.2],["2026-06",17.4],["2026-07",24.9]],"regra_m2":82.4,"x":{"lag_1":24.9,"media_3":16.5,"max_3":24.9,"media_hist":17.8},"n_meses":34,"gb_m2":{"0.6":111.6,"0.75":142.8,"0.9":214.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":22.9},{"sku":"SKU019","mes":"2026-09","desc":"Produto sintético SKU019","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",42.8],["2026-04",24.0],["2026-05",7.2],["2026-06",17.4],["2026-07",24.9],["2026-08",22.9]],"regra_m2":108.6,"x":{"lag_1":22.9,"media_3":21.7,"max_3":24.9,"media_hist":17.9},"n_meses":35,"gb_m2":{"0.6":120.0,"0.75":142.8,"0.9":214.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":11.3},{"sku":"SKU020","mes":"2026-08","desc":"Produto sintético SKU020","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",16.0],["2026-03",15.3],["2026-04",22.4],["2026-05",20.4],["2026-06",28.5],["2026-07",12.8]],"regra_m2":102.8,"x":{"lag_1":12.8,"media_3":20.6,"max_3":28.5,"media_hist":12.7},"n_meses":34,"gb_m2":{"0.6":80.2,"0.75":117.3,"0.9":176.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":19.5},{"sku":"SKU020","mes":"2026-09","desc":"Produto sintético SKU020","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",15.3],["2026-04",22.4],["2026-05",20.4],["2026-06",28.5],["2026-07",12.8],["2026-08",19.5]],"regra_m2":101.3,"x":{"lag_1":19.5,"media_3":20.3,"max_3":28.5,"media_hist":12.9},"n_meses":35,"gb_m2":{"0.6":80.2,"0.75":117.3,"0.9":176.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":7.3},{"sku":"SKU021","mes":"2026-08","desc":"Produto sintético SKU021","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",31.9],["2026-03",6.9],["2026-04",17.6],["2026-05",50.2],["2026-06",30.9],["2026-07",19.8]],"regra_m2":168.1,"x":{"lag_1":19.8,"media_3":33.6,"max_3":50.2,"media_hist":22.7},"n_meses":34,"gb_m2":{"0.6":133.7,"0.75":160.1,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":27.3},{"sku":"SKU021","mes":"2026-09","desc":"Produto sintético SKU021","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",6.9],["2026-04",17.6],["2026-05",50.2],["2026-06",30.9],["2026-07",19.8],["2026-08",27.3]],"regra_m2":130.0,"x":{"lag_1":27.3,"media_3":26.0,"max_3":30.9,"media_hist":22.8},"n_meses":35,"gb_m2":{"0.6":125.8,"0.75":157.9,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":27.8},{"sku":"SKU022","mes":"2026-08","desc":"Produto sintético SKU022","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",5.4],["2026-03",4.0],["2026-04",11.7],["2026-05",2.5],["2026-06",4.6],["2026-07",7.9]],"regra_m2":25.1,"x":{"lag_1":7.9,"media_3":5.0,"max_3":7.9,"media_hist":5.7},"n_meses":34,"gb_m2":{"0.6":35.8,"0.75":40.7,"0.9":64.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":7.0},{"sku":"SKU022","mes":"2026-09","desc":"Produto sintético SKU022","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",4.0],["2026-04",11.7],["2026-05",2.5],["2026-06",4.6],["2026-07",7.9],["2026-08",7.0]],"regra_m2":32.5,"x":{"lag_1":7.0,"media_3":6.5,"max_3":7.9,"media_hist":5.7},"n_meses":35,"gb_m2":{"0.6":35.8,"0.75":40.7,"0.9":66.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":7.9},{"sku":"SKU023","mes":"2026-08","desc":"Produto sintético SKU023","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",22.3],["2026-03",9.1],["2026-04",48.3],["2026-05",33.8],["2026-06",37.9],["2026-07",25.0]],"regra_m2":161.2,"x":{"lag_1":25.0,"media_3":32.2,"max_3":37.9,"media_hist":24.3},"n_meses":34,"gb_m2":{"0.6":142.3,"0.75":186.4,"0.9":265.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":18.5},{"sku":"SKU023","mes":"2026-09","desc":"Produto sintético SKU023","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",9.1],["2026-04",48.3],["2026-05",33.8],["2026-06",37.9],["2026-07",25.0],["2026-08",18.5]],"regra_m2":135.7,"x":{"lag_1":18.5,"media_3":27.1,"max_3":37.9,"media_hist":24.1},"n_meses":35,"gb_m2":{"0.6":149.1,"0.75":186.4,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":32.7},{"sku":"SKU024","mes":"2026-08","desc":"Produto sintético SKU024","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",34.5],["2026-03",28.0],["2026-04",40.6],["2026-05",55.3],["2026-06",122.7],["2026-07",117.1]],"regra_m2":491.9,"x":{"lag_1":117.1,"media_3":98.4,"max_3":122.7,"media_hist":50.6},"n_meses":34,"gb_m2":{"0.6":347.7,"0.75":490.8,"0.9":668.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":55.9},{"sku":"SKU024","mes":"2026-09","desc":"Produto sintético SKU024","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",28.0],["2026-04",40.6],["2026-05",55.3],["2026-06",122.7],["2026-07",117.1],["2026-08",55.9]],"regra_m2":492.9,"x":{"lag_1":55.9,"media_3":98.6,"max_3":122.7,"media_hist":50.8},"n_meses":35,"gb_m2":{"0.6":297.8,"0.75":423.9,"0.9":611.0},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":49.6},{"sku":"SKU025","mes":"2026-08","desc":"Produto sintético SKU025","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",9.5],["2026-03",14.1],["2026-04",15.8],["2026-05",51.6],["2026-06",14.1],["2026-07",12.3]],"regra_m2":130.0,"x":{"lag_1":12.3,"media_3":26.0,"max_3":51.6,"media_hist":20.6},"n_meses":30,"gb_m2":{"0.6":133.7,"0.75":160.7,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":9.7},{"sku":"SKU025","mes":"2026-09","desc":"Produto sintético SKU025","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",14.1],["2026-04",15.8],["2026-05",51.6],["2026-06",14.1],["2026-07",12.3],["2026-08",9.7]],"regra_m2":60.1,"x":{"lag_1":9.7,"media_3":12.0,"max_3":14.1,"media_hist":20.2},"n_meses":31,"gb_m2":{"0.6":123.9,"0.75":158.4,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":8.6},{"sku":"SKU026","mes":"2026-08","desc":"Produto sintético SKU026","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",81.5],["2026-03",0.0],["2026-04",101.3],["2026-05",128.7],["2026-06",158.4],["2026-07",157.7]],"regra_m2":741.5,"x":{"lag_1":157.7,"media_3":148.3,"max_3":158.4,"media_hist":56.2},"n_meses":34,"gb_m2":{"0.6":578.5,"0.75":658.0,"0.9":784.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":60.1},{"sku":"SKU026","mes":"2026-09","desc":"Produto sintético SKU026","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",0.0],["2026-04",101.3],["2026-05",128.7],["2026-06",158.4],["2026-07",157.7],["2026-08",60.1]],"regra_m2":627.1,"x":{"lag_1":60.1,"media_3":125.4,"max_3":158.4,"media_hist":56.3},"n_meses":35,"gb_m2":{"0.6":463.7,"0.75":483.9,"0.9":644.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":110.2},{"sku":"SKU027","mes":"2026-08","desc":"Produto sintético SKU027","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",59.6],["2026-03",109.0],["2026-04",196.3],["2026-05",88.0],["2026-06",92.4],["2026-07",126.5]],"regra_m2":511.4,"x":{"lag_1":126.5,"media_3":102.3,"max_3":126.5,"media_hist":88.0},"n_meses":18,"gb_m2":{"0.6":508.5,"0.75":600.2,"0.9":707.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":54.6},{"sku":"SKU027","mes":"2026-09","desc":"Produto sintético SKU027","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",109.0],["2026-04",196.3],["2026-05",88.0],["2026-06",92.4],["2026-07",126.5],["2026-08",54.6]],"regra_m2":455.9,"x":{"lag_1":54.6,"media_3":91.2,"max_3":126.5,"media_hist":86.2},"n_meses":19,"gb_m2":{"0.6":474.9,"0.75":533.3,"0.9":620.6},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":49.0},{"sku":"SKU028","mes":"2026-08","desc":"Produto sintético SKU028","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",29.2],["2026-03",26.1],["2026-04",51.4],["2026-05",7.9],["2026-06",26.4],["2026-07",18.5]],"regra_m2":88.0,"x":{"lag_1":18.5,"media_3":17.6,"max_3":26.4,"media_hist":22.7},"n_meses":34,"gb_m2":{"0.6":125.8,"0.75":157.9,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":33.0},{"sku":"SKU028","mes":"2026-09","desc":"Produto sintético SKU028","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",26.1],["2026-04",51.4],["2026-05",7.9],["2026-06",26.4],["2026-07",18.5],["2026-08",33.0]],"regra_m2":129.9,"x":{"lag_1":33.0,"media_3":26.0,"max_3":33.0,"media_hist":23.0},"n_meses":35,"gb_m2":{"0.6":130.1,"0.75":157.9,"0.9":250.5},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":37.6},{"sku":"SKU029","mes":"2026-08","desc":"Produto sintético SKU029","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",148.8],["2026-03",200.3],["2026-04",109.8],["2026-05",175.2],["2026-06",181.9],["2026-07",544.4]],"regra_m2":1502.6,"x":{"lag_1":544.4,"media_3":300.5,"max_3":544.4,"media_hist":151.0},"n_meses":34,"gb_m2":{"0.6":817.0,"0.75":944.5,"0.9":1450.9},"teto":{"0.6":true,"0.75":true,"0.9":true},"vendeu_bob":373.2},{"sku":"SKU029","mes":"2026-09","desc":"Produto sintético SKU029","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",200.3],["2026-04",109.8],["2026-05",175.2],["2026-06",181.9],["2026-07",544.4],["2026-08",373.2]],"regra_m2":1832.6,"x":{"lag_1":373.2,"media_3":366.5,"max_3":544.4,"media_hist":157.3},"n_meses":35,"gb_m2":{"0.6":817.0,"0.75":944.5,"0.9":1450.9},"teto":{"0.6":true,"0.75":true,"0.9":true},"vendeu_bob":189.9},{"sku":"SKU030","mes":"2026-08","desc":"Produto sintético SKU030","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",16.0],["2026-03",23.1],["2026-04",42.8],["2026-05",27.9],["2026-06",37.0],["2026-07",27.4]],"regra_m2":153.9,"x":{"lag_1":27.4,"media_3":30.8,"max_3":37.0,"media_hist":25.1},"n_meses":34,"gb_m2":{"0.6":155.3,"0.75":186.4,"0.9":265.2},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":48.1},{"sku":"SKU030","mes":"2026-09","desc":"Produto sintético SKU030","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",23.1],["2026-04",42.8],["2026-05",27.9],["2026-06",37.0],["2026-07",27.4],["2026-08",48.1]],"regra_m2":187.5,"x":{"lag_1":48.1,"media_3":37.5,"max_3":48.1,"media_hist":25.7},"n_meses":35,"gb_m2":{"0.6":169.3,"0.75":217.2,"0.9":353.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":51.7},{"sku":"SKU031","mes":"2026-08","desc":"Produto sintético SKU031","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",63.5],["2026-03",53.3],["2026-04",51.7],["2026-05",12.3],["2026-06",54.8],["2026-07",32.9]],"regra_m2":166.8,"x":{"lag_1":32.9,"media_3":33.4,"max_3":54.8,"media_hist":35.1},"n_meses":34,"gb_m2":{"0.6":247.3,"0.75":330.3,"0.9":441.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":97.2},{"sku":"SKU031","mes":"2026-09","desc":"Produto sintético SKU031","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",53.3],["2026-04",51.7],["2026-05",12.3],["2026-06",54.8],["2026-07",32.9],["2026-08",97.2]],"regra_m2":308.2,"x":{"lag_1":97.2,"media_3":61.6,"max_3":97.2,"media_hist":36.9},"n_meses":35,"gb_m2":{"0.6":314.8,"0.75":369.3,"0.9":549.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":78.7},{"sku":"SKU032","mes":"2026-08","desc":"Produto sintético SKU032","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",39.0],["2026-03",78.4],["2026-04",98.1],["2026-05",77.5],["2026-06",75.7],["2026-07",26.5]],"regra_m2":299.6,"x":{"lag_1":26.5,"media_3":59.9,"max_3":77.5,"media_hist":43.8},"n_meses":34,"gb_m2":{"0.6":259.1,"0.75":339.1,"0.9":537.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":58.5},{"sku":"SKU032","mes":"2026-09","desc":"Produto sintético SKU032","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",78.4],["2026-04",98.1],["2026-05",77.5],["2026-06",75.7],["2026-07",26.5],["2026-08",58.5]],"regra_m2":268.0,"x":{"lag_1":58.5,"media_3":53.6,"max_3":75.7,"media_hist":44.2},"n_meses":35,"gb_m2":{"0.6":276.6,"0.75":339.1,"0.9":537.3},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":31.1},{"sku":"SKU033","mes":"2026-08","desc":"Produto sintético SKU033","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",21.5],["2026-03",57.6],["2026-04",67.2],["2026-05",112.1],["2026-06",52.6],["2026-07",28.3]],"regra_m2":321.7,"x":{"lag_1":28.3,"media_3":64.3,"max_3":112.1,"media_hist":60.4},"n_meses":34,"gb_m2":{"0.6":342.9,"0.75":441.6,"0.9":647.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":152.3},{"sku":"SKU033","mes":"2026-09","desc":"Produto sintético SKU033","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",57.6],["2026-04",67.2],["2026-05",112.1],["2026-06",52.6],["2026-07",28.3],["2026-08",152.3]],"regra_m2":388.7,"x":{"lag_1":152.3,"media_3":77.7,"max_3":152.3,"media_hist":63.0},"n_meses":35,"gb_m2":{"0.6":410.2,"0.75":528.7,"0.9":715.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":24.3},{"sku":"SKU034","mes":"2026-08","desc":"Produto sintético SKU034","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",48.5],["2026-03",34.3],["2026-04",40.5],["2026-05",34.7],["2026-06",45.1],["2026-07",31.2]],"regra_m2":185.1,"x":{"lag_1":31.2,"media_3":37.0,"max_3":45.1,"media_hist":29.2},"n_meses":34,"gb_m2":{"0.6":182.8,"0.75":235.1,"0.9":389.7},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":31.4},{"sku":"SKU034","mes":"2026-09","desc":"Produto sintético SKU034","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",34.3],["2026-04",40.5],["2026-05",34.7],["2026-06",45.1],["2026-07",31.2],["2026-08",31.4]],"regra_m2":179.7,"x":{"lag_1":31.4,"media_3":35.9,"max_3":45.1,"media_hist":29.3},"n_meses":35,"gb_m2":{"0.6":182.8,"0.75":235.1,"0.9":389.7},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":14.8},{"sku":"SKU035","mes":"2026-08","desc":"Produto sintético SKU035","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",26.9],["2026-03",0.0],["2026-04",0.0],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0]],"regra_m2":0.0,"x":{"lag_1":0.0,"media_3":0.0,"max_3":0.0,"media_hist":16.6},"n_meses":34,"gb_m2":{"0.6":105.4,"0.75":173.9,"0.9":336.6},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":25.6},{"sku":"SKU035","mes":"2026-09","desc":"Produto sintético SKU035","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",0.0],["2026-04",0.0],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0],["2026-08",25.6]],"regra_m2":42.7,"x":{"lag_1":25.6,"media_3":8.5,"max_3":25.6,"media_hist":16.8},"n_meses":35,"gb_m2":{"0.6":109.5,"0.75":142.8,"0.9":216.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU036","mes":"2026-08","desc":"Produto sintético SKU036","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",18.2],["2026-03",9.4],["2026-04",22.3],["2026-05",18.2],["2026-06",22.0],["2026-07",14.0]],"regra_m2":90.4,"x":{"lag_1":14.0,"media_3":18.1,"max_3":22.0,"media_hist":9.6},"n_meses":32,"gb_m2":{"0.6":65.1,"0.75":82.9,"0.9":108.4},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":11.4},{"sku":"SKU036","mes":"2026-09","desc":"Produto sintético SKU036","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",9.4],["2026-04",22.3],["2026-05",18.2],["2026-06",22.0],["2026-07",14.0],["2026-08",11.4]],"regra_m2":79.2,"x":{"lag_1":11.4,"media_3":15.8,"max_3":22.0,"media_hist":9.7},"n_meses":33,"gb_m2":{"0.6":63.9,"0.75":82.9,"0.9":108.4},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU037","mes":"2026-08","desc":"Produto sintético SKU037","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",140.3],["2026-03",69.7],["2026-04",226.7],["2026-05",203.4],["2026-06",266.9],["2026-07",159.4]],"regra_m2":1049.5,"x":{"lag_1":159.4,"media_3":209.9,"max_3":266.9,"media_hist":112.6},"n_meses":27,"gb_m2":{"0.6":719.2,"0.75":809.2,"0.9":1358.3},"teto":{"0.6":false,"0.75":false,"0.9":true},"vendeu_bob":57.3},{"sku":"SKU037","mes":"2026-09","desc":"Produto sintético SKU037","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",69.7],["2026-04",226.7],["2026-05",203.4],["2026-06",266.9],["2026-07",159.4],["2026-08",57.3]],"regra_m2":806.0,"x":{"lag_1":57.3,"media_3":161.2,"max_3":266.9,"media_hist":110.6},"n_meses":28,"gb_m2":{"0.6":707.5,"0.75":742.3,"0.9":1271.7},"teto":{"0.6":true,"0.75":false,"0.9":true},"vendeu_bob":36.9},{"sku":"SKU038","mes":"2026-08","desc":"Produto sintético SKU038","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",203.7],["2026-03",115.1],["2026-04",43.2],["2026-05",89.2],["2026-06",121.2],["2026-07",100.9]],"regra_m2":518.8,"x":{"lag_1":100.9,"media_3":103.8,"max_3":121.2,"media_hist":78.3},"n_meses":34,"gb_m2":{"0.6":546.6,"0.75":617.8,"0.9":762.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":41.8},{"sku":"SKU038","mes":"2026-09","desc":"Produto sintético SKU038","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",115.1],["2026-04",43.2],["2026-05",89.2],["2026-06",121.2],["2026-07",100.9],["2026-08",41.8]],"regra_m2":439.7,"x":{"lag_1":41.8,"media_3":87.9,"max_3":121.2,"media_hist":77.2},"n_meses":35,"gb_m2":{"0.6":479.3,"0.75":551.0,"0.9":705.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":99.4},{"sku":"SKU039","mes":"2026-08","desc":"Produto sintético SKU039","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",0.0],["2026-03",85.0],["2026-04",46.9],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0]],"regra_m2":0.0,"x":{"lag_1":0.0,"media_3":0.0,"max_3":0.0,"media_hist":24.6},"n_meses":32,"gb_m2":{"0.6":135.1,"0.75":228.8,"0.9":387.8},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":0.0},{"sku":"SKU039","mes":"2026-09","desc":"Produto sintético SKU039","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",85.0],["2026-04",46.9],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0],["2026-08",0.0]],"regra_m2":0.0,"x":{"lag_1":0.0,"media_3":0.0,"max_3":0.0,"media_hist":23.8},"n_meses":33,"gb_m2":{"0.6":141.9,"0.75":221.4,"0.9":373.1},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":75.4},{"sku":"SKU040","mes":"2026-08","desc":"Produto sintético SKU040","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-02",149.6],["2026-03",90.6],["2026-04",36.7],["2026-05",47.1],["2026-06",64.8],["2026-07",111.2]],"regra_m2":371.8,"x":{"lag_1":111.2,"media_3":74.4,"max_3":111.2,"media_hist":66.5},"n_meses":34,"gb_m2":{"0.6":410.2,"0.75":522.5,"0.9":678.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":40.0},{"sku":"SKU040","mes":"2026-09","desc":"Produto sintético SKU040","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-03",90.6],["2026-04",36.7],["2026-05",47.1],["2026-06",64.8],["2026-07",111.2],["2026-08",40.0]],"regra_m2":360.0,"x":{"lag_1":40.0,"media_3":72.0,"max_3":111.2,"media_hist":65.7},"n_meses":35,"gb_m2":{"0.6":342.9,"0.75":455.6,"0.9":647.9},"teto":{"0.6":false,"0.75":false,"0.9":false},"vendeu_bob":75.3}],"proximo":[{"sku":"SKU001","mes":"2026-10","desc":"Produto sintético SKU001","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",42.9],["2026-05",39.6],["2026-06",97.2],["2026-07",69.6],["2026-08",152.3],["2026-09",16.0]],"regra_m2":396.5,"x":{"lag_1":16.0,"media_3":79.3,"max_3":152.3,"media_hist":48.0},"n_meses":36,"gb_m2":{"0.6":265.9,"0.75":375.7,"0.9":586.8},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU002","mes":"2026-10","desc":"Produto sintético SKU002","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",61.6],["2026-05",56.0],["2026-06",63.6],["2026-07",7.3],["2026-08",15.4],["2026-09",50.1]],"regra_m2":121.4,"x":{"lag_1":50.1,"media_3":24.3,"max_3":50.1,"media_hist":34.2},"n_meses":36,"gb_m2":{"0.6":235.1,"0.75":282.7,"0.9":428.7},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU003","mes":"2026-10","desc":"Produto sintético SKU003","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",0.0],["2026-05",0.0],["2026-06",88.2],["2026-07",0.0],["2026-08",48.0],["2026-09",0.0]],"regra_m2":80.1,"x":{"lag_1":0.0,"media_3":16.0,"max_3":48.0,"media_hist":26.6},"n_meses":36,"gb_m2":{"0.6":172.5,"0.75":246.5,"0.9":382.8},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU004","mes":"2026-10","desc":"Produto sintético SKU004","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",98.5],["2026-05",128.4],["2026-06",150.5],["2026-07",94.4],["2026-08",13.3],["2026-09",197.9]],"regra_m2":509.3,"x":{"lag_1":197.9,"media_3":101.9,"max_3":197.9,"media_hist":95.7},"n_meses":24,"gb_m2":{"0.6":484.7,"0.75":635.9,"0.9":897.7},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU005","mes":"2026-10","desc":"Produto sintético SKU005","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",94.2],["2026-05",28.1],["2026-06",12.5],["2026-07",47.3],["2026-08",47.0],["2026-09",16.9]],"regra_m2":185.5,"x":{"lag_1":16.9,"media_3":37.1,"max_3":47.3,"media_hist":25.1},"n_meses":36,"gb_m2":{"0.6":170.7,"0.75":202.8,"0.9":252.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU006","mes":"2026-10","desc":"Produto sintético SKU006","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",82.6],["2026-05",17.2],["2026-06",77.0],["2026-07",42.0],["2026-08",19.7],["2026-09",33.0]],"regra_m2":157.9,"x":{"lag_1":33.0,"media_3":31.6,"max_3":42.0,"media_hist":42.9},"n_meses":36,"gb_m2":{"0.6":236.9,"0.75":298.8,"0.9":428.7},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU007","mes":"2026-10","desc":"Produto sintético SKU007","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",61.9],["2026-05",162.7],["2026-06",89.1],["2026-07",130.5],["2026-08",63.8],["2026-09",59.9]],"regra_m2":423.8,"x":{"lag_1":59.9,"media_3":84.8,"max_3":130.5,"media_hist":70.8},"n_meses":36,"gb_m2":{"0.6":389.8,"0.75":435.8,"0.9":663.1},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU008","mes":"2026-10","desc":"Produto sintético SKU008","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",0.0],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0],["2026-08",0.0],["2026-09",0.0]],"regra_m2":0.0,"x":{"lag_1":0.0,"media_3":0.0,"max_3":0.0,"media_hist":27.0},"n_meses":36,"gb_m2":{"0.6":175.6,"0.75":249.9,"0.9":382.8},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU009","mes":"2026-10","desc":"Produto sintético SKU009","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",6.7],["2026-05",16.6],["2026-06",7.1],["2026-07",7.5],["2026-08",17.8],["2026-09",7.4]],"regra_m2":54.4,"x":{"lag_1":7.4,"media_3":10.9,"max_3":17.8,"media_hist":9.2},"n_meses":36,"gb_m2":{"0.6":63.4,"0.75":89.7,"0.9":166.3},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU010","mes":"2026-10","desc":"Produto sintético SKU010","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",22.4],["2026-05",19.0],["2026-06",86.1],["2026-07",32.5],["2026-08",36.0],["2026-09",55.4]],"regra_m2":206.4,"x":{"lag_1":55.4,"media_3":41.3,"max_3":55.4,"media_hist":40.4},"n_meses":36,"gb_m2":{"0.6":235.1,"0.75":296.1,"0.9":428.7},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU011","mes":"2026-10","desc":"Produto sintético SKU011","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",41.1],["2026-05",51.5],["2026-06",29.8],["2026-07",98.0],["2026-08",49.7],["2026-09",26.4]],"regra_m2":290.2,"x":{"lag_1":26.4,"media_3":58.0,"max_3":98.0,"media_hist":35.9},"n_meses":36,"gb_m2":{"0.6":235.1,"0.75":296.1,"0.9":481.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU012","mes":"2026-10","desc":"Produto sintético SKU012","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",6.4],["2026-05",7.6],["2026-06",9.5],["2026-07",4.7],["2026-08",8.0],["2026-09",7.5]],"regra_m2":33.7,"x":{"lag_1":7.5,"media_3":6.7,"max_3":8.0,"media_hist":7.9},"n_meses":36,"gb_m2":{"0.6":53.3,"0.75":78.3,"0.9":166.3},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU013","mes":"2026-10","desc":"Produto sintético SKU013","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",8.8],["2026-05",45.1],["2026-06",26.1],["2026-07",27.9],["2026-08",7.5],["2026-09",23.7]],"regra_m2":98.4,"x":{"lag_1":23.7,"media_3":19.7,"max_3":27.9,"media_hist":17.4},"n_meses":36,"gb_m2":{"0.6":115.2,"0.75":143.2,"0.9":219.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU014","mes":"2026-10","desc":"Produto sintético SKU014","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",37.8],["2026-05",68.1],["2026-06",54.7],["2026-07",81.7],["2026-08",36.6],["2026-09",95.9]],"regra_m2":356.9,"x":{"lag_1":95.9,"media_3":71.4,"max_3":95.9,"media_hist":51.1},"n_meses":20,"gb_m2":{"0.6":271.5,"0.75":387.2,"0.9":534.6},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU015","mes":"2026-10","desc":"Produto sintético SKU015","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",13.8],["2026-05",39.2],["2026-06",24.6],["2026-07",2.3],["2026-08",5.7],["2026-09",21.2]],"regra_m2":48.7,"x":{"lag_1":21.2,"media_3":9.7,"max_3":21.2,"media_hist":17.1},"n_meses":36,"gb_m2":{"0.6":110.1,"0.75":143.2,"0.9":219.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU016","mes":"2026-10","desc":"Produto sintético SKU016","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",99.6],["2026-05",61.0],["2026-06",62.6],["2026-07",178.2],["2026-08",44.6],["2026-09",72.1]],"regra_m2":491.4,"x":{"lag_1":72.1,"media_3":98.3,"max_3":178.2,"media_hist":52.0},"n_meses":36,"gb_m2":{"0.6":292.5,"0.75":375.7,"0.9":580.2},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU017","mes":"2026-10","desc":"Produto sintético SKU017","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",22.0],["2026-05",5.2],["2026-06",6.8],["2026-07",10.4],["2026-08",20.3],["2026-09",4.7]],"regra_m2":59.0,"x":{"lag_1":4.7,"media_3":11.8,"max_3":20.3,"media_hist":12.1},"n_meses":36,"gb_m2":{"0.6":77.2,"0.75":122.5,"0.9":193.0},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU018","mes":"2026-10","desc":"Produto sintético SKU018","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",0.0],["2026-05",27.5],["2026-06",0.0],["2026-07",120.0],["2026-08",0.0],["2026-09",0.0]],"regra_m2":200.0,"x":{"lag_1":0.0,"media_3":40.0,"max_3":120.0,"media_hist":22.6},"n_meses":35,"gb_m2":{"0.6":136.8,"0.75":192.9,"0.9":365.6},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU019","mes":"2026-10","desc":"Produto sintético SKU019","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",24.0],["2026-05",7.2],["2026-06",17.4],["2026-07",24.9],["2026-08",22.9],["2026-09",11.3]],"regra_m2":98.5,"x":{"lag_1":11.3,"media_3":19.7,"max_3":24.9,"media_hist":17.7},"n_meses":36,"gb_m2":{"0.6":115.2,"0.75":143.2,"0.9":219.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU020","mes":"2026-10","desc":"Produto sintético SKU020","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",22.4],["2026-05",20.4],["2026-06",28.5],["2026-07",12.8],["2026-08",19.5],["2026-09",7.3]],"regra_m2":66.0,"x":{"lag_1":7.3,"media_3":13.2,"max_3":19.5,"media_hist":12.8},"n_meses":36,"gb_m2":{"0.6":77.2,"0.75":122.5,"0.9":193.0},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU021","mes":"2026-10","desc":"Produto sintético SKU021","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",17.6],["2026-05",50.2],["2026-06",30.9],["2026-07",19.8],["2026-08",27.3],["2026-09",27.8]],"regra_m2":124.8,"x":{"lag_1":27.8,"media_3":25.0,"max_3":27.8,"media_hist":23.0},"n_meses":36,"gb_m2":{"0.6":127.4,"0.75":166.2,"0.9":252.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU022","mes":"2026-10","desc":"Produto sintético SKU022","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",11.7],["2026-05",2.5],["2026-06",4.6],["2026-07",7.9],["2026-08",7.0],["2026-09",7.9]],"regra_m2":38.0,"x":{"lag_1":7.9,"media_3":7.6,"max_3":7.9,"media_hist":5.8},"n_meses":36,"gb_m2":{"0.6":51.5,"0.75":78.3,"0.9":166.3},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU023","mes":"2026-10","desc":"Produto sintético SKU023","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",48.3],["2026-05",33.8],["2026-06",37.9],["2026-07",25.0],["2026-08",18.5],["2026-09",32.7]],"regra_m2":127.0,"x":{"lag_1":32.7,"media_3":25.4,"max_3":32.7,"media_hist":24.4},"n_meses":36,"gb_m2":{"0.6":152.9,"0.75":197.9,"0.9":252.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU024","mes":"2026-10","desc":"Produto sintético SKU024","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",40.6],["2026-05",55.3],["2026-06",122.7],["2026-07",117.1],["2026-08",55.9],["2026-09",49.6]],"regra_m2":371.1,"x":{"lag_1":49.6,"media_3":74.2,"max_3":117.1,"media_hist":50.7},"n_meses":36,"gb_m2":{"0.6":265.9,"0.75":354.2,"0.9":580.2},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU025","mes":"2026-10","desc":"Produto sintético SKU025","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",15.8],["2026-05",51.6],["2026-06",14.1],["2026-07",12.3],["2026-08",9.7],["2026-09",8.6]],"regra_m2":51.0,"x":{"lag_1":8.6,"media_3":10.2,"max_3":12.3,"media_hist":19.9},"n_meses":32,"gb_m2":{"0.6":130.9,"0.75":164.9,"0.9":252.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU026","mes":"2026-10","desc":"Produto sintético SKU026","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",101.3],["2026-05",128.7],["2026-06",158.4],["2026-07",157.7],["2026-08",60.1],["2026-09",110.2]],"regra_m2":546.6,"x":{"lag_1":110.2,"media_3":109.3,"max_3":157.7,"media_hist":57.8},"n_meses":36,"gb_m2":{"0.6":371.5,"0.75":468.1,"0.9":642.2},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU027","mes":"2026-10","desc":"Produto sintético SKU027","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",196.3],["2026-05",88.0],["2026-06",92.4],["2026-07",126.5],["2026-08",54.6],["2026-09",49.0]],"regra_m2":383.6,"x":{"lag_1":49.0,"media_3":76.7,"max_3":126.5,"media_hist":84.4},"n_meses":20,"gb_m2":{"0.6":459.3,"0.75":509.5,"0.9":647.9},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU028","mes":"2026-10","desc":"Produto sintético SKU028","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",51.4],["2026-05",7.9],["2026-06",26.4],["2026-07",18.5],["2026-08",33.0],["2026-09",37.6]],"regra_m2":148.5,"x":{"lag_1":37.6,"media_3":29.7,"max_3":37.6,"media_hist":23.4},"n_meses":36,"gb_m2":{"0.6":152.3,"0.75":172.5,"0.9":256.1},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU029","mes":"2026-10","desc":"Produto sintético SKU029","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",109.8],["2026-05",175.2],["2026-06",181.9],["2026-07",544.4],["2026-08",373.2],["2026-09",189.9]],"regra_m2":1845.9,"x":{"lag_1":189.9,"media_3":369.2,"max_3":544.4,"media_hist":158.2},"n_meses":36,"gb_m2":{"0.6":598.9,"0.75":962.2,"0.9":1566.1},"teto":{"0.6":true,"0.75":true,"0.9":true}},{"sku":"SKU030","mes":"2026-10","desc":"Produto sintético SKU030","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",42.8],["2026-05",27.9],["2026-06",37.0],["2026-07",27.4],["2026-08",48.1],["2026-09",51.7]],"regra_m2":212.0,"x":{"lag_1":51.7,"media_3":42.4,"max_3":51.7,"media_hist":26.5},"n_meses":36,"gb_m2":{"0.6":170.7,"0.75":228.4,"0.9":318.6},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU031","mes":"2026-10","desc":"Produto sintético SKU031","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",51.7],["2026-05",12.3],["2026-06",54.8],["2026-07",32.9],["2026-08",97.2],["2026-09",78.7]],"regra_m2":348.0,"x":{"lag_1":78.7,"media_3":69.6,"max_3":97.2,"media_hist":38.1},"n_meses":36,"gb_m2":{"0.6":243.5,"0.75":296.1,"0.9":481.4},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU032","mes":"2026-10","desc":"Produto sintético SKU032","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",98.1],["2026-05",77.5],["2026-06",75.7],["2026-07",26.5],["2026-08",58.5],["2026-09",31.1]],"regra_m2":193.6,"x":{"lag_1":31.1,"media_3":38.7,"max_3":58.5,"media_hist":43.8},"n_meses":36,"gb_m2":{"0.6":242.8,"0.75":312.2,"0.9":428.7},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU033","mes":"2026-10","desc":"Produto sintético SKU033","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",67.2],["2026-05",112.1],["2026-06",52.6],["2026-07",28.3],["2026-08",152.3],["2026-09",24.3]],"regra_m2":341.4,"x":{"lag_1":24.3,"media_3":68.3,"max_3":152.3,"media_hist":61.9},"n_meses":36,"gb_m2":{"0.6":342.2,"0.75":410.9,"0.9":642.6},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU034","mes":"2026-10","desc":"Produto sintético SKU034","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",40.5],["2026-05",34.7],["2026-06",45.1],["2026-07",31.2],["2026-08",31.4],["2026-09",14.8]],"regra_m2":129.2,"x":{"lag_1":14.8,"media_3":25.8,"max_3":31.4,"media_hist":28.9},"n_meses":36,"gb_m2":{"0.6":171.3,"0.75":231.7,"0.9":364.7},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU035","mes":"2026-10","desc":"Produto sintético SKU035","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",0.0],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0],["2026-08",25.6],["2026-09",0.0]],"regra_m2":42.7,"x":{"lag_1":0.0,"media_3":8.5,"max_3":25.6,"media_hist":16.3},"n_meses":36,"gb_m2":{"0.6":110.1,"0.75":161.3,"0.9":325.0},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU036","mes":"2026-10","desc":"Produto sintético SKU036","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",22.3],["2026-05",18.2],["2026-06",22.0],["2026-07",14.0],["2026-08",11.4],["2026-09",0.0]],"regra_m2":42.5,"x":{"lag_1":0.0,"media_3":8.5,"max_3":14.0,"media_hist":9.4},"n_meses":34,"gb_m2":{"0.6":63.4,"0.75":115.8,"0.9":262.8},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU037","mes":"2026-10","desc":"Produto sintético SKU037","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",226.7],["2026-05",203.4],["2026-06",266.9],["2026-07",159.4],["2026-08",57.3],["2026-09",36.9]],"regra_m2":422.8,"x":{"lag_1":36.9,"media_3":84.5,"max_3":159.4,"media_hist":108.1},"n_meses":29,"gb_m2":{"0.6":476.1,"0.75":573.3,"0.9":877.3},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU038","mes":"2026-10","desc":"Produto sintético SKU038","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",43.2],["2026-05",89.2],["2026-06",121.2],["2026-07",100.9],["2026-08",41.8],["2026-09",99.4]],"regra_m2":403.4,"x":{"lag_1":99.4,"media_3":80.7,"max_3":100.9,"media_hist":77.9},"n_meses":36,"gb_m2":{"0.6":463.6,"0.75":542.5,"0.9":676.1},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU039","mes":"2026-10","desc":"Produto sintético SKU039","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",46.9],["2026-05",0.0],["2026-06",0.0],["2026-07",0.0],["2026-08",0.0],["2026-09",75.4]],"regra_m2":125.7,"x":{"lag_1":75.4,"media_3":25.1,"max_3":75.4,"media_hist":25.4},"n_meses":34,"gb_m2":{"0.6":170.7,"0.75":216.3,"0.9":256.1},"teto":{"0.6":false,"0.75":false,"0.9":false}},{"sku":"SKU040","mes":"2026-10","desc":"Produto sintético SKU040","linha":"NA","marca":"NA","acab":"NA","m2_bob":5.0,"bob_padrao":true,"hist":[["2026-04",36.7],["2026-05",47.1],["2026-06",64.8],["2026-07",111.2],["2026-08",40.0],["2026-09",75.3]],"regra_m2":377.4,"x":{"lag_1":75.3,"media_3":75.5,"max_3":111.2,"media_hist":66.0},"n_meses":36,"gb_m2":{"0.6":351.3,"0.75":401.8,"0.9":630.7},"teto":{"0.6":false,"0.75":false,"0.9":false}}]};
+
+// ---------------------------------------------------------------- utilitários
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const nomeMes = m => { const [a, n] = m.split("-"); return MESES[+n - 1] + "/" + a; };
+const fmt = (v, d = 0) => v == null ? "—" : v.toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = t => Math.round(+t * 100) + "%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+// mesma conta de src/e06_decisao.py::pedido_m2: para cima em bobinas inteiras, com piso
+const bobinas = (m2, porBob, piso) => { let n = Math.ceil(m2 / porBob - 1e-9); return n > 0 ? Math.max(n, piso) : 0; };
+
+const CHAVE = "printmais-mvp-" + D.fonte;
+function lerAjustes() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } }
+function salvarAjustes() { try { localStorage.setItem(CHAVE, JSON.stringify(ajustes)); } catch (e) {} }
+
+const S = { modo: "proximo", mes: D.proximo_mes, tau: D.tau_padrao, cap: D.container_m2, ncont: 1,
+            piso: D.piso, aberto: null };
+let ajustes = lerAjustes();
+const chaveAj = r => S.modo + "|" + r.mes + "|" + r.sku;
+
+// ---------------------------------------------------------------- cálculo
+function linhas() {
+  const base = S.modo === "proximo" ? D.proximo : D.conferir.filter(r => r.mes === S.mes);
+  const capTotal = S.cap * S.ncont;
+  const ls = base.map(r => {
+    const regra = bobinas(r.regra_m2, r.m2_bob, S.piso);
+    const comp = bobinas(r.gb_m2[S.tau], r.m2_bob, S.piso);
+    const semPiso = Math.ceil(r.gb_m2[S.tau] / r.m2_bob - 1e-9);
+    const aj = ajustes[chaveAj(r)];
+    const final = aj && aj.bob != null ? aj.bob : comp;
+    return { ...r, regra, comp, semPiso, final, motivo: aj ? aj.motivo || "" : "", ajustado: !!(aj && aj.bob != null),
+             teto: r.teto[S.tau] };
+  }).sort((a, b) => b.comp - a.comp || b.regra - a.regra);
+  let acum = 0;
+  ls.forEach(l => { acum += l.final * l.m2_bob; l.acum = acum; l.cabe = acum <= capTotal + 1e-6; });
+  return ls;
+}
+
+function sinais(l) {
+  const s = [];
+  if (l.teto) s.push(["b", "no teto do modelo"]);
+  if (l.n_meses < 3) s.push(["w", "histórico curto"]);
+  if (l.semPiso > 0 && l.semPiso < S.piso) s.push(["w", "mínimo aumentou o pedido"]);
+  if (l.regra > 0 && Math.abs(l.comp - l.regra) / l.regra > 0.25) s.push(["", "diverge da regra"]);
+  if (D.fonte === "real" && l.bob_padrao) s.push(["", "m²/bobina estimado"]);
+  return s;
+}
+
+// ---------------------------------------------------------------- desenho
+function desenharAbas() {
+  const abas = [["proximo", D.proximo_mes, "Próximo pedido", "venda prevista de " + nomeMes(D.proximo_mes)]]
+    .concat(D.meses_conferir.map(m => ["conferir", m, "Conferir " + nomeMes(m), "comparar com o que vendeu"]));
+  $("abas").innerHTML = abas.map(([modo, mes, t, s]) =>
+    `<button class="aba" role="tab" data-modo="${modo}" data-mes="${mes}"
+      aria-selected="${S.modo === modo && S.mes === mes}">${t}<small>${s}</small></button>`).join("");
+}
+
+function desenharControles() {
+  $("tau").innerHTML = D.taus.map(t =>
+    `<button data-tau="${t}" aria-pressed="${t === S.tau}">${pct(t)}</button>`).join("");
+  $("tau-dica").textContent = `Em ${pct(S.tau)} dos meses parecidos, a venda ficou abaixo da sugestão. ` +
+    (S.tau === D.tau_padrao ? "Padrão do projeto." : "Diferente do padrão (75%).");
+  $("ncont").innerHTML = [1, 2].map(n =>
+    `<button data-n="${n}" aria-pressed="${n === S.ncont}">${n}×</button>`).join("");
+  $("cap").value = S.cap; $("piso").value = S.piso;
+}
+
+function desenharCards(ls) {
+  const capTotal = S.cap * S.ncont;
+  const tot = ls.reduce((a, l) => a + l.final, 0), m2 = ls.reduce((a, l) => a + l.final * l.m2_bob, 0);
+  const regra = ls.reduce((a, l) => a + l.regra, 0), nCod = ls.filter(l => l.final > 0).length;
+  const ocup = capTotal > 0 ? m2 / capTotal : 0, fora = ls.filter(l => !l.cabe && l.final > 0).length;
+  const dRegra = tot - regra;
+  let html = `
+    <div class="card"><h3>Pedido final</h3><div class="big">${fmt(tot)} bobinas</div>
+      <div class="sub">${fmt(m2)} m² · ${nCod} códigos</div></div>
+    <div class="card"><h3>Ocupação do container</h3><div class="big">${fmt(100 * ocup)}%</div>
+      <div class="barra ${ocup > 1 ? "cheia" : ""}"><i style="width:${Math.min(100, 100 * ocup)}%"></i></div>
+      <div class="sub">${ocup > 1 ? `Passa ${fmt(m2 - capTotal)} m² da capacidade · ${fora} código(s) abaixo da linha`
+                                 : `Sobram ${fmt(capTotal - m2)} m² de ${fmt(capTotal)} m²`}</div></div>
+    <div class="card"><h3>Contra a regra atual</h3>
+      <div class="big">${dRegra > 0 ? "+" : ""}${fmt(dRegra)} bobinas</div>
+      <div class="sub">Regra (média dos 3 últimos meses): ${fmt(regra)} bobinas</div></div>`;
+  if (S.modo === "conferir") {
+    const r = (k) => ls.reduce((a, l) => [a[0] + Math.max(l.vendeu_bob - l[k], 0), a[1] + Math.max(l[k] - l.vendeu_bob, 0)], [0, 0]);
+    const [fR, sR] = r("regra"), [fC, sC] = r("comp"), [fF, sF] = r("final");
+    html += `<div class="card"><h3>Como teria sido em ${nomeMes(S.mes)}</h3>
+      <table class="mini"><tr><th></th><th>faltou</th><th>sobrou</th></tr>
+      <tr><td>Regra atual</td><td>${fmt(fR)}</td><td>${fmt(sR)}</td></tr>
+      <tr><td>Computador</td><td>${fmt(fC)}</td><td>${fmt(sC)}</td></tr>
+      ${Object.keys(ajustes).some(k => k.startsWith("conferir|" + S.mes)) ? `<tr><td>Com seus ajustes</td><td>${fmt(fF)}</td><td>${fmt(sF)}</td></tr>` : ""}
+      </table><div class="sub" style="margin-top:4px">em bobinas, somando os códigos</div></div>`;
+  }
+  $("cards").innerHTML = html;
+  $("titulo-lista").textContent = S.modo === "proximo"
+    ? `Pedido para ${nomeMes(D.proximo_mes)} · com dados até ${nomeMes(D.ultimo_fechado)}`
+    : `${nomeMes(S.mes)} · o que cada um pediria e o que vendeu`;
+}
+
+function spark(h, w = 104, hgt = 30) {
+  if (!h.length) return "";
+  const max = Math.max(...h.map(x => x[1]), 1), bw = w / Math.max(h.length, 6);
+  return `<svg width="${w}" height="${hgt}" viewBox="0 0 ${w} ${hgt}" aria-hidden="true">` + h.map(([m, v], i) => {
+    const bh = Math.max(1, (v / max) * (hgt - 2));
+    return `<rect x="${w - (h.length - i) * bw + 1}" y="${hgt - bh}" width="${bw - 3}" height="${bh}" rx="1.5"
+      fill="var(--rule)" opacity="${.45 + .55 * (i + 1) / h.length}"><title>${nomeMes(m)}: ${fmt(v)} bob</title></rect>`;
+  }).join("") + "</svg>";
+}
+
+function grafico(l) {
+  const w = 420, hgt = 170, pe = 22, h = l.hist.slice();
+  const extra = S.modo === "conferir" ? [[l.mes, l.vendeu_bob]] : [];
+  const todos = h.concat(extra);
+  const max = Math.max(...todos.map(x => x[1]), l.regra, l.comp, l.final, 1) * 1.12;
+  const n = todos.length + (S.modo === "proximo" ? 1 : 0), bw = (w - 30) / Math.max(n, 1);
+  const y = v => hgt - pe - (v / max) * (hgt - pe - 8);
+  let s = `<svg viewBox="0 0 ${w} ${hgt}" width="100%" role="img" aria-label="Histórico de vendas e sugestões">`;
+  todos.forEach(([m, v], i) => {
+    const x = 30 + i * bw, real = i === h.length;
+    s += `<rect x="${x + 4}" y="${y(v)}" width="${bw - 8}" height="${hgt - pe - y(v)}" rx="2"
+      fill="${real ? "var(--ink)" : "var(--rule)"}" opacity="${real ? .85 : .55}"><title>${nomeMes(m)}: ${fmt(v)} bob</title></rect>
+      <text x="${x + bw / 2}" y="${hgt - 6}" text-anchor="middle">${nomeMes(m).slice(0, 3)}</text>`;
+  });
+  const xi = 30 + (n - 1) * bw;
+  if (S.modo === "proximo") s += `<text x="${xi + bw / 2}" y="${hgt - 6}" text-anchor="middle">${nomeMes(l.mes).slice(0, 3)}</text>`;
+  [[l.regra, "var(--rule)", "6 4"], [l.comp, "var(--accent)", ""]].forEach(([v, c, d]) =>
+    s += `<line x1="${xi}" x2="${xi + bw}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="3" stroke-dasharray="${d}"/>`);
+  s += `<text x="0" y="${y(max / 1.12) + 4}">${fmt(max / 1.12)}</text></svg>`;
+  return s + `<div class="legenda"><span class="lr">regra atual</span><span class="lc">computador</span>
+    ${S.modo === "conferir" ? '<span class="lv">vendeu</span>' : ""}</div>`;
+}
+
+function detalhe(l) {
+  const ms = l.hist.slice(-3).map(x => nomeMes(x[0])).join(", ");
+  const d = l.comp - l.regra, tau = pct(S.tau);
+  const x = l.x;
+  let t = `<p><b>Regra atual:</b> média de ${ms || "—"} = ${fmt(x.media_3, 1)} bobinas → pede <b>${fmt(l.regra)}</b>.</p>
+    <p><b>Computador (proteção ${tau}):</b> <b>${fmt(l.comp)}</b> bobinas,
+      ${d === 0 ? "igual à regra" : `${fmt(Math.abs(d))} ${d > 0 ? "acima" : "abaixo"} da regra`}.
+      Ele olha o último mês (${fmt(x.lag_1, 1)}), a média dos 3 últimos (${fmt(x.media_3, 1)}), o maior dos 3
+      (${fmt(x.max_3, 1)}), a média desde o início (${fmt(x.media_hist, 1)} em ${l.n_meses} meses)${[l.linha, l.marca, l.acab].some(v => v && v !== "NA" && v !== "nan")
+      ? ` e o tipo do produto (${[l.linha, l.marca, l.acab].filter(v => v && v !== "NA" && v !== "nan").map(esc).join(" · ")})` : ""}. A folga de ${tau} quer dizer que, em
+      códigos e meses parecidos no passado, a venda ficou abaixo desse número em ${tau} das vezes.</p>
+    <p><b>Conta em bobinas:</b> ${fmt(l.m2_bob, 1)} m² por bobina, arredondado para cima, mínimo de ${S.piso}.</p>`;
+  if (l.teto) t += `<p class="alerta"><b>No teto do modelo.</b> Este código está entre os que mais vendem, e o
+    modelo não sugere acima do maior volume que aprendeu. Compare com a regra e com o último mês antes de decidir.</p>`;
+  if (l.n_meses < 3) t += `<p class="alerta"><b>Histórico curto:</b> só ${l.n_meses} mês(es) de venda. A sugestão é frágil.</p>`;
+  if (S.modo === "conferir") {
+    const r = v => { const e = v - l.vendeu_bob; return e === 0 ? "acertou" : e > 0 ? `sobrariam ${fmt(e)}` : `faltariam ${fmt(-e)}`; };
+    t += `<p><b>O que aconteceu:</b> vendeu ${fmt(l.vendeu_bob)} bobinas. Pela regra, ${r(l.regra)};
+      pelo computador, ${r(l.comp)}.</p>`;
+  }
+  t += `<label style="display:block;font-size:12px;color:var(--ink-3);margin:12px 0 4px">MOTIVO DO AJUSTE (vai no CSV)</label>
+    <input type="text" data-motivo="${esc(l.sku)}" value="${esc(l.motivo)}" placeholder="ex.: eleição, cliente grande confirmado, promoção…">`;
+  return `<tr class="det"><td colspan="${S.modo === "conferir" ? 9 : 8}"><div class="det-grid">
+    <div><h4>${esc(l.sku)} · ${esc(l.desc)}</h4>${t}</div><div><h4>Vendas por mês (bobinas)</h4>${grafico(l)}</div>
+    </div></td></tr>`;
+}
+
+function desenharTabela(ls) {
+  const conf = S.modo === "conferir";
+  let h = `<thead><tr><th>#</th><th class="e">Código</th><th class="e">Últimos meses</th><th>Regra atual</th>
+    <th>Computador</th><th>Pedido final</th>${conf ? "<th>Vendeu</th>" : ""}<th>m² acumulado</th><th class="e">Sinais</th></tr></thead><tbody>`;
+  let cortou = false;
+  ls.forEach((l, i) => {
+    if (!l.cabe && !cortou) {
+      cortou = true;
+      h += `<tr class="corte"><td colspan="${conf ? 9 : 8}"><div>Fim da capacidade (${fmt(S.cap * S.ncont)} m²).
+        Daqui para baixo não cabe: reduza pedidos acima ou escolha o que fica de fora.</div></td></tr>`;
+    }
+    const d = l.comp - l.regra;
+    const res = conf ? (() => { const e = l.final - l.vendeu_bob;
+      return `<span class="res ${e < 0 ? "f" : e > 0 ? "s" : "ok"}">${e < 0 ? "faltou " + fmt(-e) : e > 0 ? "sobrou " + fmt(e) : "na mosca"}</span>`; })() : "";
+    h += `<tr class="lin ${l.cabe ? "" : "fora"}" data-sku="${esc(l.sku)}">
+      <td>${i + 1}</td>
+      <td class="e"><span class="cod">${esc(l.sku)}</span><br><span class="desc">${esc(l.desc)}</span></td>
+      <td class="e">${spark(l.hist)}</td>
+      <td class="num-regra">${fmt(l.regra)}</td>
+      <td><span class="num-comp">${fmt(l.comp)}</span><span class="dif">${d === 0 ? "=" : (d > 0 ? "+" : "−") + fmt(Math.abs(d))} vs regra</span></td>
+      <td class="final"><input type="number" min="0" step="1" value="${l.final}" data-sku="${esc(l.sku)}"
+        class="${l.ajustado ? "mudou" : ""}" aria-label="Pedido final de ${esc(l.sku)}"></td>
+      ${conf ? `<td>${fmt(l.vendeu_bob)}<br>${res}</td>` : ""}
+      <td>${fmt(l.acum)}</td>
+      <td class="e">${sinais(l).map(([c, t]) => `<span class="chip ${c}">${t}</span>`).join("")}</td></tr>`;
+    if (S.aberto === l.sku) h += detalhe(l);
+  });
+  $("tab").innerHTML = h + "</tbody>";
+}
+
+function render() {
+  const ls = linhas();
+  desenharAbas(); desenharControles(); desenharCards(ls); desenharTabela(ls);
+}
+
+// ---------------------------------------------------------------- eventos
+$("abas").addEventListener("click", e => {
+  const b = e.target.closest(".aba"); if (!b) return;
+  S.modo = b.dataset.modo; S.mes = b.dataset.mes; S.aberto = null; render();
+});
+$("tau").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.tau = b.dataset.tau; render(); } });
+$("ncont").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.ncont = +b.dataset.n; render(); } });
+$("cap").addEventListener("change", e => { S.cap = Math.max(0, +e.target.value || 0); render(); });
+$("piso").addEventListener("change", e => { S.piso = Math.max(0, Math.round(+e.target.value || 0)); render(); });
+$("tab").addEventListener("click", e => {
+  if (e.target.closest("input")) return;
+  const tr = e.target.closest("tr.lin"); if (!tr) return;
+  S.aberto = S.aberto === tr.dataset.sku ? null : tr.dataset.sku; render();
+});
+$("tab").addEventListener("change", e => {
+  const base = S.modo === "proximo" ? D.proximo : D.conferir.filter(r => r.mes === S.mes);
+  const sku = e.target.dataset.sku || e.target.dataset.motivo; if (!sku) return;
+  const r = base.find(x => x.sku === sku), k = chaveAj(r), aj = ajustes[k] || {};
+  if (e.target.dataset.motivo) aj.motivo = e.target.value.trim();
+  else aj.bob = e.target.value === "" ? null : Math.max(0, Math.round(+e.target.value));
+  if (aj.bob == null && !aj.motivo) delete ajustes[k]; else ajustes[k] = aj;
+  salvarAjustes(); render();
+});
+$("limpar").addEventListener("click", () => {
+  const pre = S.modo + "|" + S.mes + "|";
+  Object.keys(ajustes).filter(k => k.startsWith(pre)).forEach(k => delete ajustes[k]);
+  salvarAjustes(); render();
+});
+$("exportar").addEventListener("click", () => {
+  const ls = linhas(), conf = S.modo === "conferir";
+  const cab = ["codigo", "descricao", "mes", "regra_atual_bob", "computador_bob", "pedido_final_bob", "m2_final",
+               "cabe_no_container", "motivo_ajuste"].concat(conf ? ["vendeu_bob"] : []);
+  const q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const lin = ls.map(l => [l.sku, l.desc, l.mes, l.regra, l.comp, l.final, Math.round(l.final * l.m2_bob),
+    l.cabe ? "sim" : "nao", l.motivo].concat(conf ? [l.vendeu_bob] : []).map(q).join(";"));
+  const meta = `# protecao=${pct(S.tau)};container_m2=${S.cap}x${S.ncont};piso=${S.piso};fonte=${D.fonte};commit=${D.commit}`;
+  const blob = new Blob(["﻿" + [meta, cab.join(";")].concat(lin).join("\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `pedido_${S.mes}_${S.modo}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// ---------------------------------------------------------------- textos fixos
+$("selo").className = "selo " + (D.fonte === "real" ? "real" : "sint");
+$("selo").textContent = D.fonte === "real" ? "Dados reais · uso interno"
+  : `Dados sintéticos · 1 bobina = ${fmt(D.m2_bob_padrao, 0)} m²`;
+$("lim-desemp").textContent = `No teste de ${D.meses_conferir.map(nomeMes).join(" e ")}, o erro (pinball, proteção 75%)
+  foi ${fmt(D.desempenho.regra, 1)}% na regra atual e ${fmt(D.desempenho.modelo, 1)}% no computador. A ferramenta
+  organiza e explica o pedido; o número ainda precisa do olhar do gestor.`;
+$("rodape").textContent = `Gerado em ${D.gerado_em} · commit ${D.commit} · fonte: ${D.fonte} · modelo: gradient boosting
+  de quantil (escolhido na Entrega 6), treinado com dados até ${nomeMes(D.ultimo_fechado)} · UFPB, Aprendizagem de Máquina
+  Supervisionada, Equipe E.`;
+// link direto para um caso: #proximo/AAAA-MM/código ou #conferir/AAAA-MM/código
+(() => {
+  const [modo, mes, sku] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (modo === "conferir" && D.meses_conferir.includes(mes)) { S.modo = modo; S.mes = mes; }
+  if (sku) S.aberto = sku;
+})();
+render();
+if (S.aberto) { const tr = document.querySelector(`tr.lin[data-sku="${CSS.escape(S.aberto)}"]`);
+  if (tr) tr.scrollIntoView({block: "center"}); }
+</script>
+</body>
+</html>

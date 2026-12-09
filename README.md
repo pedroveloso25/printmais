@@ -110,6 +110,23 @@ grava em `relatorios/amostra/` (a figura de 2 painéis sai com
 números **não** são os do relatório. Com `--fonte auto` (padrão), o código usa `dados/bruto/`
 se houver arquivos e cai para a amostra se a pasta estiver vazia.
 
+### 5. MVP da Entrega 7 (sugestão de pedido)
+```bash
+python -m src.mvp --fonte amostra   # ~2 min -> docs/mvp/index.html (versionado, sintético)
+python -m src.mvp --fonte real      # ~2 min -> relatorios/real/mvp.html (não versionado)
+```
+- Abra o HTML gerado no navegador (dois cliques). Não precisa de servidor nem de internet.
+- Versão demonstrada: tag `v1.0-demo`. A versão sintética também está publicada em
+  https://pedroveloso25.github.io/printmais/mvp/ (GitHub Pages, pasta `docs/`).
+- Duas visões: **Próximo pedido** (GB retreinado com todos os meses fechados, prevê o mês seguinte)
+  e **Conferir ago/set** (mesma partição e mesmo GB da E06, com o que vendeu ao lado; a pinball
+  mostrada é a do relatório).
+- Na tela: proteção contra falta (τ = 0,6 / 0,75 / 0,9, treinados no gerador), capacidade do
+  container, mínimo de 30 bobinas por código, ajuste do gestor com motivo, explicação por código,
+  limitações e exportação do pedido em CSV.
+- Link direto para um caso: `index.html#conferir/2026-08/<código>`.
+- Na amostra, 1 bobina = 5 m² (a amostra vende poucos m² e quase tudo cairia no piso de 30).
+
 ### Baselines da Entrega 4
 ```bash
 python -m src.main                   # usa dados/bruto/ se houver arquivos; senão, a amostra
@@ -129,6 +146,7 @@ python -m src.main --fonte real --horizonte 1 --min-meses-janela 1   # diagnóst
 | `src/main.py` | fluxo ponta a ponta dos baselines (Entrega 4) |
 | `src/modelo.py` | modelo da Entrega 5: Ridge em Pipeline × baselines no mesmo holdout temporal |
 | `src/vazamento.py` | teste de vazamento na entrada: perturba vendas e compras brutas depois de T0 e roda o pipeline inteiro |
+| `src/mvp.py`, `src/mvp_template.html` | MVP da Entrega 7: gera a página de sugestão de pedido |
 | `src/perfil_dados.py` | perfil agregado dos arquivos brutos |
 | `src/gerar_amostra.py` | gerador da amostra sintética |
 | `scripts/figura_residuos_2p.py` | figura de resíduos em 2 painéis do relatório da Entrega 5 |
