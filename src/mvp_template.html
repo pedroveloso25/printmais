@@ -194,7 +194,8 @@ footer { margin-top: 20px; font-size: 12px; color: var(--ink-3); }
       <li><b>Teto do modelo.</b> Nos códigos que mais vendem, o modelo para de subir: mesmo com venda maior, não sugere acima do que
         aprendeu; a sugestão pode ficar igual de um mês para o outro. Esses códigos aparecem marcados.</li>
       <li><b>Baixo giro erra mais.</b> Nos códigos que vendem pouco o erro relativo é maior, e o mínimo por
-        código pode puxar o pedido bem acima da venda.</li>
+        código pode puxar o pedido bem acima da venda. Código sem venda nos 3 últimos meses fica com sugestão 0
+        e marcado: confirme se parou de vender ou se faltou estoque.</li>
       <li><b>Não cobre todos os códigos.</b> Os códigos fora da lista seguem no pedido manual.</li>
       <li><b>Não desconta estoque nem o que está a caminho.</b> A sugestão é de venda, não de compra líquida.</li>
       <li><b>Não escolhe sozinha o que fica fora do container.</b> A linha vermelha mostra onde a capacidade
@@ -232,11 +233,14 @@ function linhas() {
   const capTotal = S.cap * S.ncont;
   const ls = base.map(r => {
     const regra = bobinas(r.regra_m2, r.m2_bob, S.piso);
-    const comp = bobinas(r.gb_m2[S.tau], r.m2_bob, S.piso);
-    const semPiso = Math.ceil(r.gb_m2[S.tau] / r.m2_bob - 1e-9);
+    // sem venda nos 3 últimos meses: o GB ainda prevê um resto > 0, que o piso transformaria em 30
+    // bobinas. A sugestão fica 0 e o código é marcado para o gestor confirmar (pode ser ruptura).
+    const parado = r.regra_m2 <= 0;
+    const comp = parado ? 0 : bobinas(r.gb_m2[S.tau], r.m2_bob, S.piso);
+    const semPiso = parado ? 0 : Math.ceil(r.gb_m2[S.tau] / r.m2_bob - 1e-9);
     const aj = ajustes[chaveAj(r)];
     const final = aj && aj.bob != null ? aj.bob : comp;
-    return { ...r, regra, comp, semPiso, final, motivo: aj ? aj.motivo || "" : "", ajustado: !!(aj && aj.bob != null),
+    return { ...r, regra, comp, semPiso, final, parado, motivo: aj ? aj.motivo || "" : "", ajustado: !!(aj && aj.bob != null),
              teto: r.teto[S.tau] };
   }).sort((a, b) => b.comp - a.comp || b.regra - a.regra);
   let acum = 0;
@@ -246,6 +250,7 @@ function linhas() {
 
 function sinais(l) {
   const s = [];
+  if (l.parado) s.push(["w", "sem venda há 3 meses: confirme"]);
   if (l.teto) s.push(["b", "no teto do modelo"]);
   if (l.n_meses < 3) s.push(["w", "histórico curto"]);
   if (l.semPiso > 0 && l.semPiso < S.piso) s.push(["w", "mínimo aumentou o pedido"]);
@@ -350,6 +355,9 @@ function detalhe(l) {
       ? ` e o tipo do produto (${[l.linha, l.marca, l.acab].filter(v => v && v !== "NA" && v !== "nan").map(esc).join(" · ")})` : ""}. A folga de ${tau} quer dizer que, em
       códigos e meses parecidos no passado, a venda ficou abaixo desse número em ${tau} das vezes.</p>
     <p><b>Conta em bobinas:</b> ${fmt(l.m2_bob, 1)} m² por bobina, arredondado para cima, mínimo de ${S.piso}.</p>`;
+  if (l.parado) t += `<p class="alerta"><b>Sem venda nos 3 últimos meses.</b> O modelo ainda previa
+    ${fmt(l.gb_m2[S.tau] / l.m2_bob, 1)} bobina(s), que o mínimo de ${S.piso} transformaria num pedido cheio. A sugestão
+    ficou 0: confirme se o código parou de vender ou se faltou estoque.</p>`;
   if (l.teto) t += `<p class="alerta"><b>No teto do modelo.</b> Este código está entre os que mais vendem, e o
     modelo não sugere acima do maior volume que aprendeu. Compare com a regra e com o último mês antes de decidir.</p>`;
   if (l.n_meses < 3) t += `<p class="alerta"><b>Histórico curto:</b> só ${l.n_meses} mês(es) de venda. A sugestão é frágil.</p>`;
