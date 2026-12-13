@@ -609,10 +609,17 @@ def relatorio(R, saida, fonte, dados_mvp):
     a("<h2>Apêndice C — O que mudou desde o preliminar</h2>")
     a("<p>Tratamento de cada comentário da devolutiva de 03/12 sobre o relatório preliminar:</p>")
     a(tabela(["Comentário da devolutiva de 03/12", "Tratamento", "Onde"], [
-        [PEND.format("comentário 1"), PEND.format("o que foi feito"), "—"],
-        [PEND.format("comentário 2"), PEND.format("o que foi feito"), "—"],
-        [PEND.format("comentário 3"), PEND.format("o que foi feito"), "—"],
-    ], larg=[40, 40, 20]))
+        ["O trabalho está bom e consistente.",
+         "Protocolo mantido sem mudança: mesmo corte temporal, mesma semente e teste avaliado uma vez. O que estava em "
+         "esboço foi completado em cima dele, sem trocar o modelo depois de ver o teste.",
+         "seções 3, 5, 6 e 12"],
+        ["O desafio real são os dados: ainda não há acesso a histórico suficiente para o modelo aprender sazonalidade.",
+         "Concordamos e não forçamos variáveis de época do ano, porque 7 meses não cobrem nenhum mês duas vezes. "
+         "A falta de sazonalidade ficou explícita como limitação, aparece como aviso na tela do MVP, entra no critério "
+         "de retreino do model card e é a primeira recomendação à empresa: continuar exportando a venda todo mês até "
+         "juntar pelo menos 12 meses por código.",
+         "seções 4, 9, 10 e 11; model card"],
+    ], larg=[30, 50, 20]))
     a("<p>Mudanças feitas entre o preliminar (26/11) e o final:</p>")
     a(tabela(["Item do preliminar", "Versão final"], [
         ["Seções 1, 8, 9 e 10 em esboço", "completas; resumo executivo reescrito para o gestor"],
