@@ -531,10 +531,11 @@ def relatorio(R, saida, fonte, dados_mvp):
          "usaria todo mês, mas o lead time pede previsão mais longa e mais dados; “matemático demais”, sem sazonalidade; "
          "quer informar exceções (eleição) e corrigir com o toque humano; a explicação na tela basta",
          "aviso de sazonalidade na tela; ajuste do gestor com motivo no CSV; recomendação de histórico maior"],
-        ["10/12/2026", "Demo Day (apresentação e debate)", PEND.format("observações da banca e dos colegas"),
-         PEND.format("o que foi feito")],
-        [PEND.format("data"), "entrega do documento de devolutiva à organização",
-         PEND.format("retorno do Francisco"), "—"],
+        ["10/12/2026", "Demo Day: apresentação ao professor (não houve banca)",
+         "os colegas não fizeram comentários", "—"],
+        ["13/12/2026", "devolutiva à organização, mostrada ao gestor no computador (HTML local)",
+         "gostou bastante, mas ainda tem dificuldade de usar a ferramenta e se mostrou interessado em aprender",
+         "recomendação (7): sessão guiada de uso e um passo a passo"],
     ], larg=[12, 22, 40, 26]))
     a("<p>A matriz completa, com a classificação de cada observação, está em <code>04_devolutiva/matriz_feedback.pdf</code>. "
       "Depois de ver o caso, o gestor disse que seguiria o próprio instinto por enquanto, porque ainda acerta mais, mas que "
@@ -544,7 +545,9 @@ def relatorio(R, saida, fonte, dados_mvp):
       "4–5 meses e a sazonalidade. (2) Registrar a ruptura com um critério claro, para corrigir a demanda censurada. (3) "
       "Descontar estoque e trânsito para passar de venda prevista a compra líquida. (4) Incluir os códigos fora do filtro. "
       "(5) Repartir o container entre códigos pelo risco de falta, com τ por código. (6) Só então reavaliar se o modelo "
-      "supera a regra; o assistente de conversa pedido pelo gestor vem depois disso.</p>")
+      "supera a regra; o assistente de conversa pedido pelo gestor vem depois disso. (7) Antes de usar a ferramenta no "
+      "pedido, fazer com o gestor uma sessão guiada sobre um pedido real e deixar um passo a passo de uso: ele gostou da "
+      "ferramenta, mas ainda tem dificuldade de usá-la sozinho.</p>")
 
     # ---------------- 12
     a("<h2>12. Reprodutibilidade</h2>")
@@ -631,7 +634,7 @@ def relatorio(R, saida, fonte, dados_mvp):
         ["Teto do modelo não descrito", "descrito na seção 8 e sinalizado no MVP"],
         ["Código parado recebia 30 bobinas pelo piso", "sugestão 0 com aviso (commit 4bdc9d4)"],
         ["Origem do sinal de ruptura não documentada", "documentada na seção 4 e no relatório de qualidade da E04"],
-        ["Contribuições com [PREENCHER]", "documento 05 com os commits de cada integrante"],
+        ["Contribuições em branco", "documento 05 com os commits de cada integrante"],
         ["Dependência do gerador de relatório fora do requirements", "<code>python-docx</code> fixado; README com quem fez o quê"],
     ], larg=[40, 60]))
 
