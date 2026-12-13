@@ -6,3 +6,5 @@ odfpy==1.4.1
 lxml==6.0.2
 scikit-learn==1.7.2
 matplotlib==3.10.5
+python-docx==1.2.0
+pypdf==4.3.1

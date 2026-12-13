@@ -1,7 +1,22 @@
 # Previsão de demanda mensal por SKU — Print Mais
 
-Projeto da disciplina de Machine Learning (UFPB). Os dados reais da empresa são sigilosos e não
-estão neste repositório.
+Projeto da disciplina de Aprendizagem de Máquina Supervisionada (UFPB/CCSA, 2026.2), Equipe E:
+Pedro Rebouças Veloso e João Filipe Dantas. Demandante: Francisco Cavalcanti Junior, gestor de
+compras da Print Mais. Os dados reais da empresa são sigilosos e não estão neste repositório.
+
+**Versão final: tag `v1.0-final`** (Entrega 8, 13/12/2026). Versão demonstrada no Demo Day:
+`v1.0-demo`.
+
+## Em resumo
+- **Decisão:** quantas bobinas de cada código de vinil entram no pedido de importação do mês.
+- **Alvo:** m² vendidos por código no mês seguinte; o modelo estima o quantil τ = 0,75.
+- **Resultado:** no teste (ago–set/2026), o GradientBoosting de quantil **não supera** a regra
+  atual da empresa (média dos 3 últimos meses): pinball relativa de 22,1% contra 20,5%, diferença
+  de +1,6 p.p. com IC 95% de −1,8 a +5,9. A recomendação é manter a regra como base do pedido e
+  usar a aplicação como organizador (capacidade, mínimo, explicação e ajustes).
+- **Produto:** página de sugestão de pedido (`app/README.md`), pública com dados sintéticos em
+  https://pedroveloso25.github.io/printmais/mvp/.
+- **Comando único:** `python -m src.pipeline --fonte amostra` (ou `--fonte real` com a base).
 
 ## Problema e decisão apoiada
 A Print Mais importa os produtos com lead time de 4 a 5 meses. No dia do pedido, ela precisa
@@ -75,6 +90,19 @@ No Windows, se o `pip` falhar com erro de caminho longo, crie o ambiente num cam
 Coloque `vendas_estoque_mensal.csv` e `produtos.csv` em `dados/bruto/`. A base é privada: o
 professor solicita à equipe, que encaminha à empresa (ver `dados/bruto/COMO_OBTER.md`).
 
+### 2b. Entrega 8 (versão final) — do dado bruto à aplicação
+```bash
+python -m src.pipeline --fonte amostra   # ~5 min: modelos e avaliação (src.e06) + aplicação (src.mvp)
+python -m src.pipeline --fonte real      # com a base em dados/bruto/: os números do relatório final
+python -m scripts.relatorio_final        # relatório final e model card (HTML e PDF) a partir do JSON
+```
+- `src.pipeline` roda `src.e06` (seção 3b) e `src.mvp` (seção 5) em sequência.
+- `scripts.relatorio_final` lê `relatorios/real/e06.json` e o HTML do MVP e grava
+  `relatorios/real/E08_01_relatorio_final.{html,pdf}` e `E08_02_model_card.{html,pdf}`
+  (o PDF usa o Chrome ou o Edge instalados; sem eles, fica o HTML). Nenhum número é digitado à mão.
+- Conferido em 12/12/2026: rodar `src.e06 --fonte real` de novo gera o mesmo `e06.json` da
+  Entrega 6, exceto os campos de tempo.
+
 ### 3. Modelo da Entrega 5 (números do relatório)
 ```bash
 python -m src.modelo --fonte real
@@ -146,7 +174,10 @@ python -m src.main --fonte real --horizonte 1 --min-meses-janela 1   # diagnóst
 | `src/main.py` | fluxo ponta a ponta dos baselines (Entrega 4) |
 | `src/modelo.py` | modelo da Entrega 5: Ridge em Pipeline × baselines no mesmo holdout temporal |
 | `src/vazamento.py` | teste de vazamento na entrada: perturba vendas e compras brutas depois de T0 e roda o pipeline inteiro |
-| `src/mvp.py`, `src/mvp_template.html` | MVP da Entrega 7: gera a página de sugestão de pedido |
+| `src/e06.py`, `src/e06_decisao.py` | Entrega 6: decomposição do ganho, defasamento, decisão em bobinas e erros por grupo |
+| `src/mvp.py`, `src/mvp_template.html` | MVP da Entrega 7: gera a página de sugestão de pedido (ver `app/README.md`) |
+| `src/pipeline.py` | comando único: `src.e06` + `src.mvp` |
+| `scripts/relatorio_e06.py`, `scripts/relatorio_final.py` | relatório preliminar (E06) e relatório final + model card (E08), gerados do JSON |
 | `src/perfil_dados.py` | perfil agregado dos arquivos brutos |
 | `src/gerar_amostra.py` | gerador da amostra sintética |
 | `scripts/figura_residuos_2p.py` | figura de resíduos em 2 painéis do relatório da Entrega 5 |
@@ -159,6 +190,8 @@ python -m src.main --fonte real --horizonte 1 --min-meses-janela 1   # diagnóst
 | `notebooks/01_qualidade_dados.ipynb` | E04: relatório de qualidade dos dados |
 | `docs/vazamento/` | E04: verificações individuais de vazamento |
 | `docs/E06_devolutiva_francisco.md` | E06: devolutiva com o gestor (23 e 25/11) sobre custo do erro, τ e capacidade (seção 11) |
+| `app/README.md` | E07/E08: a aplicação (MVP) e como usá-la |
+| `scripts/relatorio_final.py` | E08: relatório final e model card (o pacote .zip da E08 vai pelo SIGAA) |
 | **PENDENTE** `docs/E03_canvas_ml_2026-10-08.pdf` | E03: Canvas de ML |
 | **PENDENTE** `docs/E04_contrato_dados_*.pdf` | E04: contrato de dados e auditoria |
 | **PENDENTE** `docs/E05_ficha_modelo1_2026-10-15.pdf` | ficha do modelo 1 |
@@ -168,7 +201,23 @@ python -m src.main --fonte real --horizonte 1 --min-meses-janela 1   # diagnóst
 `notebooks/` é exploratório. O pipeline oficial, que gera todos os números do relatório, é
 `src/` (`python -m src.modelo`). Nenhum número do relatório sai de notebook.
 
+## Quem fez o quê
+| Integrante | Contribuição | Commits |
+|---|---|---|
+| Pedro Rebouças Veloso | estrutura do repositório e regras de sigilo; pipeline de dados, baselines e avaliação (E04); modelo e teste de vazamento (E05); decomposição do ganho, defasamento, decisão e erros (E06); MVP (E07); relatório final, model card e pacote (E08) | 33 commits, de `1d56133` a `4bdc9d4` e os da E08 |
+| João Filipe Dantas | contato com o demandante: devolutiva de custo do erro e capacidade (23 e 25/11, `docs/E06_devolutiva_francisco.md`) e sessão de validação do MVP (07/12, conduziu, operou e registrou); informações internas da empresa (regra de estoque mínimo, lead time, container) | `dd57f82`, `d61fa10` |
+| Ambos | formulação, τ = 0,75, troca do baseline para a média 3m, apresentação do Demo Day | — |
+
 ## Declaração de uso de IA
+
+**Atualização E06–E08.** Claude Code (Anthropic) também foi usado para: `src/e06.py`,
+`src/e06_decisao.py`, `src/mvp.py`, `src/mvp_template.html`, `src/pipeline.py`,
+`scripts/relatorio_e06.py`, `scripts/relatorio_final.py`, os slides e o vídeo de plano B da E07 e a
+redação inicial dos documentos da E08. As decisões de formulação, métrica, baseline, população e
+recomendação são da equipe. A IA executou o código localmente e viu só saídas agregadas e
+relativas. Incidentes registrados no relatório final (Apêndice A).
+
+**Declaração original (E04–E05):**
 
 **Ferramentas:** Claude (chat, Anthropic) e Claude Code (Anthropic).
 

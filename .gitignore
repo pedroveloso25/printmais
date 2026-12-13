@@ -48,6 +48,7 @@ venv/
 PLANO_vinil.md
 tratar.py
 pedido_sugerido.py
+_caso.py
 
 # Perfil gerado sobre os dados reais (revisar antes de qualquer versionamento)
 relatorios/perfil_dados.md
