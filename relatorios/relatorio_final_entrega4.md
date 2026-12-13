@@ -34,7 +34,7 @@
 | `src/main.py` | fluxo ponta a ponta; `--horizonte` e `--min-meses-janela` servem só para diagnóstico |
 | `src/gerar_amostra.py` | amostra 100% sintética, versionada |
 | `notebooks/01_qualidade_dados.ipynb` | relatório de qualidade |
-| `docs/vazamento/` | verificações individuais de vazamento, sem IA |
+| `docs/vazamento/` | modelo em branco gerado com IA (`MODELO.md`) e verificações individuais de vazamento, escritas por cada integrante sem IA |
 | README | problema, regra, limitações, como rodar e declaração de uso de IA |
 
 **Sigilo:** dados reais e relatórios sobre eles são ignorados pelo git. A leitura pela IA está
@@ -77,8 +77,14 @@ bloqueada em `.claude/settings.json`. As métricas reais ficam em `relatorios/re
   - nenhum nulo, negativo, duplicata ou linha de total na tabela de vendas;
   - casamento de chaves de 100% entre vendas e cadastro;
   - 10,3% das linhas código de demanda × mês do painel são zero;
-  - 15,2% dessas linhas têm ruptura, contada só quando todos os códigos do grupo estavam sem
-    estoque;
+  - 15,2% das linhas código de demanda × mês do painel (31 de 204) têm ruptura, contada só
+    quando todos os códigos do grupo estavam sem estoque.
+    - O sinal vem da coluna `possivel_ruptura`, enviada nos dados. O critério usado para gerá-la
+      não está documentado (ver seção 6).
+    - Na prática, ele acompanha o estoque reconstruído: 86% das linhas marcadas (287 de 335, no
+      nível código) têm estoque reconstruído ≤ 0 no início ou no fim do mês. Além disso, 101 das
+      108 linhas com estoque reconstruído negativo estão marcadas.
+    - **Por isso, o sinal de ruptura herda a limitação do item abaixo.**
   - o estoque reconstruído fica negativo em cerca de 100 linhas, por isso não é usado como
     feature.
 
@@ -95,6 +101,9 @@ bloqueada em `.claude/settings.json`. As métricas reais ficam em `relatorios/re
 | média histórica | 38,7 | +10,2 | 62,6 | 2º |
 | mediana histórica | 38,0 | +8,7 | 59,8 | 3º |
 | operacional P75 | 42,9 | +20,9 | 69,0 | **1º (menor)** |
+
+Viés positivo = previsão acima da venda real. O cálculo é (Σ previsão − Σ real) / Σ real, e a
+mesma convenção vale para as métricas da amostra sintética em `relatorios/amostra/`.
 
 **Atenção: este diagnóstico NÃO é a regra da empresa.**
 - **A janela do P75 é expansiva**, de 1 a 6 meses, e não os 6 meses da regra real. Com H = 1, a
