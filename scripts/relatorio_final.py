@@ -138,10 +138,28 @@ def params_mvp(fonte):
     return json.JSONDecoder().raw_decode(h[i:])[0] if i >= 0 else None
 
 
+def gg(gr, col, chave, campo, ab="M_gb_quantil"):
+    """Valor de um grupo da T4, ou None se o grupo não existir (a amostra tem outras marcas)."""
+    v = gr.get(col, {}).get(chave, {})
+    v = v.get(ab, {}) if ab else v
+    return v.get(campo)
+
+
+def versao(R):
+    """Hash dos arquivos de entrada gravado pelo pipeline (os nomes mudam entre a base real e a amostra)."""
+    return "; ".join(f"{esc(k)} <code>{str(v)[:16]}…</code>" for k, v in R.get("versao_dados", {}).items()) or "—"
+
+
 def fmt_params(d):
     nomes = {"n_estimators": "árvores", "max_depth": "profundidade", "learning_rate": "learning_rate",
              "min_samples_leaf": "min_samples_leaf", "alpha": "alpha"}
     return ", ".join(f"{nomes.get(k, k)} = {str(v).replace('.', ',')}" for k, v in d.items())
+
+
+# A amostra sintética não tem códigos fora do filtro `incluir`: zeros só para o texto não quebrar.
+_ZERO = {"pinball_rel_%": 0.0, "vies_%": 0.0, "cobertura_%": 0.0, "parcela_custo_falta_%": 0.0}
+SEM_FORA = {"codigos": 0, "linhas": 0, "demanda_relativa_aos_oficiais_%": 0.0,
+            "B0_media3": _ZERO, "B0_p75_6": _ZERO, "M_gb_quantil": _ZERO}
 
 
 # ---------------------------------------------------------------- números usados nos dois documentos
@@ -154,7 +172,7 @@ def numeros(R):
     g = {(x["contra"], x["versao"]): x for x in T3["ganho_gb"]}
     gm = g[("B0_media3", "pedido_bobinas_com_piso")]
     return dict(T1=T1, T2=T2, T3=T3, T4=T4, t=t, q=q, em=em, dec=dec, gm=gm,
-                gb=em["M_gb_quantil - B0_media3"], lag=T2["todos_os_meses"], fora=T4["fora_do_filtro_incluir"],
+                gb=em["M_gb_quantil - B0_media3"], lag=T2["todos_os_meses"], fora=T4["fora_do_filtro_incluir"] or SEM_FORA,
                 gr=T4["grupos"], mods=t["modelos"],
                 irr=C.MARGEM_FALTA * gm["delta_falta_%_demanda"] + C.CUSTO_SOBRA_IRRESTRITO * gm["delta_sobra_%_demanda"],
                 cont_sobra=gm["delta_sobra_m2_por_ciclo"] / C.M2_CONTAINER,   # o "+0,14 container" dos slides
@@ -165,6 +183,8 @@ def tabela_grupos(N):
     gr, fora = N["gr"], N["fora"]
 
     def lin(col, chave, rot):
+        if chave not in gr.get(col, {}):        # a amostra sintética não tem os mesmos grupos
+            return None
         v = gr[col][chave]
         return [rot, str(v["codigos"]), n(v["parcela_demanda_%"], 0) + "%"] + \
             [f"{n(v[a]['pinball_rel_%'], 0)}% / {n(v[a]['vies_%'], 0, True)}%" for a in ["B0_media3", "M_gb_quantil"]] + \
@@ -175,6 +195,7 @@ def tabela_grupos(N):
               lin("acabamento", "NAO_INFORMADO", "acabamento não informado"),
               lin("historico", "curto_ate_3m", "histórico ≤ 3 meses"),
               lin("ruptura_no_mes", "sem_ruptura", "mês sem ruptura"), lin("ruptura_no_mes", "com_ruptura", "mês com ruptura")]
+    linhas = [x for x in linhas if x]
     linhas.append(["fora do filtro <code>incluir</code>", str(fora["codigos"]),
                    n(fora["demanda_relativa_aos_oficiais_%"], 0) + "%*"] +
                   [f"{n(fora[a]['pinball_rel_%'], 0)}% / {n(fora[a]['vies_%'], 0, True)}%" for a in ["B0_media3", "M_gb_quantil"]] +
@@ -286,9 +307,8 @@ def relatorio(R, saida, fonte, dados_mvp):
       f"{R['linhas_teste']} ({R['codigos_teste']} códigos × 2 meses).</li>"
       "<li><b>Qualidade:</b> sem nulos, negativos, duplicatas nem linhas de total; o cadastro casa 100% com as vendas e "
       "traz m² por bobina de cada código (53 a 76 m²).</li>"
-      "<li><b>Versão:</b> o pipeline grava o SHA-256 dos arquivos de entrada em <code>e06.json</code> (vendas "
-      f"<code>{R['versao_dados']['vendas_estoque_mensal.csv'][:16]}…</code>; produtos "
-      f"<code>{R['versao_dados']['produtos.csv'][:16]}…</code>).</li>"
+      "<li><b>Versão:</b> o pipeline grava o SHA-256 dos arquivos de entrada em <code>e06.json</code> "
+      f"({versao(R)}).</li>"
       "<li><b>Sigilo:</b> dados e métricas em m² ficam fora do repositório público (<code>.gitignore</code> e regra de "
       "leitura em <code>.claude/settings.json</code>); o repositório traz uma amostra 100% sintética que roda o mesmo "
       "pipeline. Este relatório só mostra métricas relativas.</li></ul>")
@@ -420,14 +440,14 @@ def relatorio(R, saida, fonte, dados_mvp):
       "tercis da venda média no treino. * Demanda em % da dos 30 códigos modelados; GB treinado só nos 30. Custo que é "
       "falta: falta a 0,40 contra sobra a 0,026.</p>")
     a("<ul>"
-      f"<li><b>Onde erra:</b> o erro relativo se concentra no baixo giro ({n(gr['giro']['baixo']['parcela_demanda_%'], 0)}% "
-      f"da demanda, pinball de {n(gr['giro']['baixo']['M_gb_quantil']['pinball_rel_%'], 0)}% no GB); no giro alto todas as "
+      f"<li><b>Onde erra:</b> o erro relativo se concentra no baixo giro ({n(gg(gr, 'giro', 'baixo', 'parcela_demanda_%', None), 0)}% "
+      f"da demanda, pinball de {n(gg(gr, 'giro', 'baixo', 'pinball_rel_%'), 0)}% no GB); no giro alto todas as "
       f"abordagens ficam perto de 20%. Os 20% de códigos com mais erro respondem por "
       f"{n(T4['concentracao']['parcela_erro_abs_gb_top20pct_%'], 0)}% do erro absoluto. INFLEX e acabamento transparente "
       "são sistematicamente superestimados.</li>"
-      f"<li><b>Erros caros e toleráveis:</b> no GB, a falta (o erro caro) é {n(gr['giro']['alto']['M_gb_quantil']['parcela_custo_falta_%'], 0)}% "
-      f"do custo do erro no giro alto e {n(gr['giro']['medio']['M_gb_quantil']['parcela_custo_falta_%'], 0)}% no médio; no "
-      f"baixo giro, {n(gr['giro']['baixo']['M_gb_quantil']['parcela_custo_falta_%'], 0)}%: ali o erro é sobra, agravada pelo "
+      f"<li><b>Erros caros e toleráveis:</b> no GB, a falta (o erro caro) é {n(gg(gr, 'giro', 'alto', 'parcela_custo_falta_%'), 0)}% "
+      f"do custo do erro no giro alto e {n(gg(gr, 'giro', 'medio', 'parcela_custo_falta_%'), 0)}% no médio; no "
+      f"baixo giro, {n(gg(gr, 'giro', 'baixo', 'parcela_custo_falta_%'), 0)}%: ali o erro é sobra, agravada pelo "
       "piso de 30 bobinas (nos códigos pequenos a decisão é entrar ou não no pedido).</li>"
       "<li><b>Teto do modelo nos maiores códigos:</b> o GB soma árvores, e uma árvore não prevê acima dos valores de folha "
       "que aprendeu. No código mais vendido (1923, validação de 07/12) a sugestão foi a mesma, 522 bobinas, em agosto e em "
@@ -632,8 +652,7 @@ def model_card(R, saida, dados_mvp):
          "venda; compra líquida (não desconta estoque nem trânsito); avaliar vendedor, cliente ou fornecedor."],
         ["Dados", "Relatórios do ERP Sankhya cedidos pela empresa (recebidos em 20–21/10/2026): venda mensal por SKU e "
          "cadastro de produtos, mar–set/2026 (7 meses completos). 30 códigos de demanda; painel de 204 linhas código × mês. "
-         f"Versão: SHA-256 vendas <code>{R['versao_dados']['vendas_estoque_mensal.csv'][:16]}…</code>, produtos "
-         f"<code>{R['versao_dados']['produtos.csv'][:16]}…</code>. Limitações: histórico curto, sem sazonalidade; venda "
+         f"Versão (SHA-256): {versao(R)}. Limitações: histórico curto, sem sazonalidade; venda "
          "censurada por ruptura; filtro deixa fora a maior parte do volume. Dados sigilosos, fora do repositório."],
         ["Alvo", "m² vendidos do código no mês, observados no relatório de vendas (líquidos de devolução); convertidos em "
          "bobinas inteiras (m² por bobina do cadastro, mínimo de 30) só na camada de decisão. Previsão feita no fechamento do "
@@ -656,12 +675,12 @@ def model_card(R, saida, dados_mvp):
         ["Limiar", "τ = 0,75, entre τ* ≈ 0,94 (sobra barata: falta 0,40 × sobra 0,026 do preço) e τ* ≈ 0,5 (container "
          "cheio: sobrar custa a margem do código que ficou de fora). Capacidade de 93.400 m² por container (1 ou 2 por mês) e "
          "mínimo de 30 bobinas aplicados na página; o gestor escolhe a proteção 60/75/90%."],
-        ["Desempenho por grupo", f"Pinball relativa (GB): giro alto {n(gr['giro']['alto']['M_gb_quantil']['pinball_rel_%'], 0)}%, "
-         f"médio {n(gr['giro']['medio']['M_gb_quantil']['pinball_rel_%'], 0)}%, baixo "
-         f"{n(gr['giro']['baixo']['M_gb_quantil']['pinball_rel_%'], 0)}% (viés {n(gr['giro']['baixo']['M_gb_quantil']['vies_%'], 0, True)}%); "
-         f"INFLEX {n(gr['marca']['INFLEX']['M_gb_quantil']['pinball_rel_%'], 0)}% e transparente "
-         f"{n(gr['acabamento']['TRANSPARENTE']['M_gb_quantil']['pinball_rel_%'], 0)}%, superestimados; meses com ruptura "
-         f"{n(gr['ruptura_no_mes']['com_ruptura']['M_gb_quantil']['pinball_rel_%'], 0)}%. Códigos fora do filtro (não "
+        ["Desempenho por grupo", f"Pinball relativa (GB): giro alto {n(gg(gr, 'giro', 'alto', 'pinball_rel_%'), 0)}%, "
+         f"médio {n(gg(gr, 'giro', 'medio', 'pinball_rel_%'), 0)}%, baixo "
+         f"{n(gg(gr, 'giro', 'baixo', 'pinball_rel_%'), 0)}% (viés {n(gg(gr, 'giro', 'baixo', 'vies_%'), 0, True)}%); "
+         f"INFLEX {n(gg(gr, 'marca', 'INFLEX', 'pinball_rel_%'), 0)}% e transparente "
+         f"{n(gg(gr, 'acabamento', 'TRANSPARENTE', 'pinball_rel_%'), 0)}%, superestimados; meses com ruptura "
+         f"{n(gg(gr, 'ruptura_no_mes', 'com_ruptura', 'pinball_rel_%'), 0)}%. Códigos fora do filtro (não "
          f"modelados): viés {n(fora['M_gb_quantil']['vies_%'], 0, True)}%, cobertura {n(fora['M_gb_quantil']['cobertura_%'], 0)}%. "
          "Nos maiores códigos o modelo trava num teto (não extrapola)."],
         ["Explicabilidade", "Por código, a página mostra as entradas que o modelo viu (último mês, média e máximo de 3 meses, "
